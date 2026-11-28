@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>English Foundations Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Caveat:wght@500;600;700&family=Noto+Sans+Lao:wght@400;600&display=swap">
+<style>
+/* Layout: an old school primer. Paper page, sidebar like a book's contents, one lesson at a time with prev / next. */
+:root{
+  --bg:#efe4cc; --surface:#f8f1e0; --sunk:#e6d8ba; --ink:#2e2217; --muted:#6c5a43; --line:#cdb88f;
+  --accent:#2f5a4c; --accent-ink:#f8f1e0; --accent-soft:#dfe3cc;
+  --wattle:#c8922a; --wattle-soft:#f3e3bb; --wattle-ink:#6b4710;
+  --bad:#9e2a1f; --bad-soft:#f1d8c8; --good:#3e6b2a; --good-soft:#e1e6c6;
+  --r-s:#1f4a85; --r-v:#a83c17; --r-o:#4a721d; --r-t:#6a3a8c; --r-x:#5a6068; --r-q:#952c5c;
+  --note:#6a4a8c; --note-soft:#e9e0e6;
+  --f-head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Lora","Noto Sans Lao",Georgia,serif;
+  --f-type:"Special Elite","Courier New",monospace;
+  --f-lao:"Noto Sans Lao","Phetsarath OT","Saysettha OT",system-ui,sans-serif;
+  --f-mono:"Special Elite","Courier New",monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1711; --sunk:#2e271c; --ink:#efe2c6; --muted:#b4a17f; --line:#4a3d2b;
+  --surface:#251f17;
+  --accent:#9cc4a6; --accent-ink:#1c1711; --accent-soft:#2c3a2f;
+  --wattle:#d9a948; --wattle-soft:#3a2f1a; --wattle-ink:#f0d79a;
+  --bad:#f0907f; --bad-soft:#3d2420; --good:#a9cf8a; --good-soft:#283222;
+  --r-s:#8db4ec; --r-v:#f39a6c; --r-o:#a8d27a; --r-t:#c7a4ec; --r-x:#b3b8be; --r-q:#ec96bf;
+  --note:#c8b0e8; --note-soft:#2d2535; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1711; --sunk:#2e271c; --ink:#efe2c6; --muted:#b4a17f; --line:#4a3d2b;
+  --surface:#251f17;
+  --accent:#9cc4a6; --accent-ink:#1c1711; --accent-soft:#2c3a2f;
+  --wattle:#d9a948; --wattle-soft:#3a2f1a; --wattle-ink:#f0d79a;
+  --bad:#f0907f; --bad-soft:#3d2420; --good:#a9cf8a; --good-soft:#283222;
+  --r-s:#8db4ec; --r-v:#f39a6c; --r-o:#a8d27a; --r-t:#c7a4ec; --r-x:#b3b8be; --r-q:#ec96bf;
+  --note:#c8b0e8; --note-soft:#2d2535; color-scheme:dark}
+
+/* story scene colours: muted storybook print */
+:root{--sc-sky:#cfe0d8; --sc-wall:#efdfc0; --sc-floor:#cfae7e; --sc-shop:#dfe2cc; --sc-sand:#e8cf96; --sc-sea:#6e9fa6;
+  --sc-path:#c4b99f; --sc-bld:#b4b6a2; --sc-night:#2c3346; --sc-cloud:#fbf6ea; --sc-win:#cfe0d8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sc-sky:#34474a; --sc-wall:#4a3e2e; --sc-floor:#5a4630; --sc-shop:#3a3f33;
+  --sc-sand:#6a5532; --sc-sea:#3b6268; --sc-path:#4a4436; --sc-bld:#4a4c40; --sc-night:#171b28; --sc-cloud:#b8ad98; --sc-win:#34474a}}
+:root[data-theme="dark"]{--sc-sky:#34474a; --sc-wall:#4a3e2e; --sc-floor:#5a4630; --sc-shop:#3a3f33;
+  --sc-sand:#6a5532; --sc-sea:#3b6268; --sc-path:#4a4436; --sc-bld:#4a4c40; --sc-night:#171b28; --sc-cloud:#b8ad98; --sc-win:#34474a}
+.story-h{display:flex;flex-direction:column;gap:2px}
+.story-h small{color:var(--muted);font-size:.92rem;font-family:var(--f-body);font-weight:400}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:pn}
+.panel{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.panel svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.panel svg text{font-family:var(--f-head)}
+.panel figcaption{padding:10px 12px 12px;font-size:1.03rem;line-height:1.5}
+.panel figcaption::before{counter-increment:pn;content:counter(pn);display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.75rem;font-weight:700;margin-right:8px;vertical-align:.1em;font-family:var(--f-head)}
+@media (max-width:560px){.story{grid-template-columns:minmax(0,1fr)}}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--wattle);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;line-height:1.25;margin:0}
+button{font:inherit;cursor:pointer}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-head);font-weight:600;font-size:1.05rem;min-width:0}
+.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9rem;flex:none}
+.brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-sp{flex:1}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:8px;padding:6px 12px}
+.mode{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.switch{position:relative;width:42px;height:24px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);padding:0;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:left .15s}
+.switch[aria-checked="true"]{background:var(--note)}
+.switch[aria-checked="true"]::after{left:21px;background:var(--surface)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 53px);align-self:start;height:calc(100vh - 53px - env(safe-area-inset-top,0px));overflow-y:auto;padding:20px 12px 40px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line)}
+.search{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;margin-bottom:14px}
+.prog{font-size:.8rem;color:var(--muted);margin:0 0 16px 4px}
+.prog-bar{height:6px;border-radius:3px;background:var(--sunk);margin-top:6px;overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--accent)}
+.nav-sec{margin-bottom:16px}
+.nav-sec h3{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px 8px;font-weight:600}
+.nav-sec a{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.93rem;line-height:1.35}
+.nav-sec a:hover{background:var(--sunk)}
+.nav-sec a.on{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.nav-num{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);min-width:2.2em;font-variant-numeric:tabular-nums}
+.nav-done{margin-left:auto;color:var(--good);font-size:.8rem}
+.nav-sec.ed h3{color:var(--note)}
+
+main{min-width:0;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:44rem;margin:0 auto}
+.crumb{font-size:.82rem;color:var(--muted);letter-spacing:.02em;margin-bottom:6px}
+.page h1{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:600;margin-bottom:8px}
+.lede{font-size:1.1rem;color:var(--muted);margin:0 0 22px}
+.page h2{font-size:1.25rem;font-weight:600;margin:34px 0 12px;padding-top:4px}
+.blocks{display:flex;flex-direction:column;gap:14px}
+.exp p{margin:0}
+.exp{max-width:65ch}
+
+/* role colours */
+.r-s{color:var(--r-s);font-weight:700}
+.r-v{color:var(--r-v);font-weight:700}
+.r-o{color:var(--r-o);font-weight:700}
+.r-t{color:var(--r-t);font-weight:700}
+.r-x{color:var(--r-x);font-weight:700;font-style:italic}
+.r-q{color:var(--r-q);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.88rem}
+.chip i{width:10px;height:10px;border-radius:50%;display:block}
+
+/* examples */
+.ex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ex li{padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:1.05rem}
+.ex li small{display:block;color:var(--muted);font-size:.85rem}
+
+/* pattern box */
+.pat{border:2px solid var(--wattle);background:var(--wattle-soft);border-radius:10px;padding:14px 16px}
+.pat-k{font-family:var(--f-head);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--wattle-ink);font-weight:600}
+.pat-f{font-family:var(--f-head);font-size:1.12rem;margin:4px 0 8px;font-weight:500}
+.pat .ex li{background:var(--surface)}
+
+/* tip */
+.tip{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.tip-k{font-family:var(--f-head);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.tip p{margin:2px 0 0}
+
+/* mistakes */
+.bad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.bad .w,.bad .r{padding:7px 12px;border-radius:8px;font-size:1rem}
+.bad .w{background:var(--bad-soft);color:var(--ink)}
+.bad .w::before{content:"✗ ";color:var(--bad);font-weight:700}
+.bad .w span{text-decoration:line-through;text-decoration-color:var(--bad)}
+.bad .r{background:var(--good-soft)}
+.bad .r::before{content:"✓ ";color:var(--good);font-weight:700}
+.bad-h{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;font-family:var(--f-head)}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.97rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-head);font-weight:600;font-size:.82rem;background:var(--sunk);color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+/* check */
+.check{display:flex;flex-direction:column;gap:6px}
+.check details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.check summary{cursor:pointer;font-weight:700}
+.check summary::marker{color:var(--accent)}
+.check .ans{margin-top:6px;color:var(--good);font-weight:700}
+
+/* dialogue */
+.dlg{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.dlg div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
+.dlg b{font-family:var(--f-head);font-size:.85rem;color:var(--muted);padding-top:2px}
+.dlg .me b{color:var(--accent)}
+
+/* translation spot + editor notes */
+.tr{margin-top:6px;border:1.5px dashed var(--line);border-radius:8px;padding:6px 10px;font-size:.88rem;color:var(--muted);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tr code{font-family:var(--f-mono);font-size:.74rem;background:var(--sunk);padding:1px 6px;border-radius:4px;color:var(--note)}
+.tr.has{border-style:solid;border-color:var(--accent-soft);color:var(--ink)}
+.tr.has .lao{font-family:var(--f-lao);font-size:1.05rem;line-height:1.7}
+.note{border:1.5px solid var(--note);background:var(--note-soft);border-radius:10px;padding:10px 14px;font-size:.93rem}
+.note-k{font-family:var(--f-head);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--note);font-weight:600}
+.note p{margin:2px 0 0}
+body:not(.edit) .tr:not(.has),body:not(.edit) .tr.has code,body:not(.edit) .note,body:not(.edit) .ed-only{display:none!important}
+
+/* svg diagrams */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:520px;height:auto}
+.fig text{font-family:var(--f-head);font-size:13px;fill:var(--ink)}
+
+/* builder */
+.bld{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.bld-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bld label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-family:var(--f-head);color:var(--muted);font-weight:500}
+.bld select{font:inherit;font-size:1rem;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.92rem}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.out{font-family:var(--f-head);font-size:clamp(1.25rem,3.5vw,1.6rem);line-height:1.4;padding:14px;border-radius:10px;background:var(--sunk);font-weight:500}
+.out span{font-weight:600}
+.why{font-size:.95rem;color:var(--muted);margin:0}
+
+/* page footer */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:40px}
+.pager a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);min-width:0}
+.pager a small{display:block;color:var(--muted);font-size:.78rem}
+.pager a.nx{text-align:right;grid-column:2}
+.done-btn{margin-top:28px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:8px 18px;font-weight:700}
+.done-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* home */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{font-size:1rem;margin-bottom:6px}
+.card ol{margin:0;padding-left:1.4em;font-size:.93rem}
+.card li{margin:2px 0}
+.card a{text-decoration:none}
+.card a:hover{text-decoration:underline}
+.known{font-family:var(--f-head);font-size:1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tbtn{border:1px solid var(--note);background:var(--note-soft);color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:700}
+textarea.dump{width:100%;min-height:10rem;font-family:var(--f-mono);font-size:.8rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px}
+
+
+/* ---------- vintage primer layer ---------- */
+body{background-color:var(--bg);background-image:var(--grain);font-size:18px;line-height:1.65}
+.top{background:var(--surface);border-bottom:3px double var(--line)}
+body::before{background:var(--surface)}
+.brand{font-family:var(--f-head);font-weight:700;font-size:1.2rem;letter-spacing:.01em}
+.brand-mark{border-radius:50%;background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--accent);font-family:var(--f-head);font-style:italic;font-size:.95rem;width:34px;height:34px}
+.menu-btn,.search{font-family:var(--f-type)}
+.mode{font-family:var(--f-type);letter-spacing:.03em}
+.side{border-right:3px double var(--line)}
+.prog{font-family:var(--f-type)}
+.prog-bar{border:1px solid var(--line);background:transparent;height:8px}
+.nav-sec h3{font-family:var(--f-type);font-weight:400;letter-spacing:.12em;color:var(--wattle-ink)}
+.nav-sec a{font-family:var(--f-body)}
+.nav-sec a.on{background:transparent;font-weight:700;box-shadow:inset 3px 0 0 var(--accent);border-radius:0}
+.nav-num{font-family:var(--f-type);color:var(--wattle-ink)}
+.crumb{font-family:var(--f-type);text-transform:uppercase;letter-spacing:.14em;color:var(--wattle-ink)}
+.page h1{font-weight:800;font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.01em}
+.page h1::after{content:"❦";display:block;font-size:1.1rem;color:var(--wattle);margin-top:10px;font-weight:400}
+.lede{font-style:italic;font-size:1.15rem}
+.page h2{font-weight:700;font-size:1.45rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+.page h2::before{content:"§ ";color:var(--wattle);font-weight:600}
+.page h2.story-h::before{content:""}
+.ex li{border-radius:2px;border-color:var(--line);background:var(--surface);box-shadow:2px 2px 0 var(--sunk)}
+.ex li small{font-style:italic}
+.pat{border:2px dashed var(--wattle);border-radius:4px;background:var(--wattle-soft)}
+.pat-k,.tip-k,.note-k,.bad-h{font-family:var(--f-type);font-weight:400;letter-spacing:.12em}
+.pat-f{font-family:var(--f-head);font-style:italic;font-weight:600;font-size:1.2rem}
+.tip{border:1px solid var(--accent);border-left:6px double var(--accent);border-radius:2px;background:var(--accent-soft)}
+.bad .w,.bad .r{border-radius:2px}
+.tbl{border:3px double var(--line);border-radius:2px}
+th{font-family:var(--f-type);font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;background:var(--sunk);color:var(--ink)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sunk) 35%,transparent)}
+.check details{border-radius:2px;border-style:dashed}
+.dlg{border:3px double var(--line);border-radius:2px}
+.dlg b{font-family:var(--f-type);font-weight:400}
+.tr{border-radius:2px;font-family:var(--f-type);font-size:.82rem}
+.tr code{font-family:var(--f-type)}
+.note{border-radius:2px;border-style:dashed}
+.fig{border:3px double var(--line);border-radius:2px}
+.bld{border:3px double var(--line);border-radius:2px}
+.bld label{font-family:var(--f-type);font-weight:400;letter-spacing:.06em}
+.bld select{border-radius:2px;font-family:var(--f-body)}
+.seg button{border-radius:2px;font-family:var(--f-type)}
+.out{border-radius:2px;font-family:var(--f-head);border:1px solid var(--line)}
+.why{font-style:italic}
+.pager a{border-radius:2px;border:3px double var(--line);font-family:var(--f-head);font-weight:600}
+.pager a small{font-family:var(--f-type);font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.done-btn{border-radius:2px;font-family:var(--f-type);font-weight:400;letter-spacing:.08em;border-width:2px}
+.card{border-radius:2px;border:3px double var(--line)}
+.card h3{font-family:var(--f-head);font-size:1.15rem}
+.known{border-radius:2px;border:3px double var(--line);font-family:var(--f-head);font-size:1.6rem;text-align:center}
+.chip{border-radius:2px;font-family:var(--f-type);font-size:.82rem}
+.tbtn{border-radius:2px;font-family:var(--f-type);font-weight:400}
+.panel{border-radius:2px;border:3px double var(--line);box-shadow:3px 3px 0 var(--sunk)}
+.panel svg{border-bottom:3px double var(--line)}
+.panel svg text{font-family:var(--f-head)}
+.panel figcaption::before{border-radius:50%;background:transparent;color:var(--wattle-ink);border:1.5px solid var(--wattle);font-family:var(--f-head)}
+.story-h small{font-style:italic}
+.fig text{font-family:var(--f-head)}
+
+/* ---------- cottage café layer ---------- */
+:root{
+  --bg:#f4ead9; --surface:#fffaf1; --sunk:#f0e2cc; --ink:#3b2a20; --muted:#7b6352; --line:#dcc6a8;
+  --accent:#6e8b5c; --accent-ink:#fffaf1; --accent-soft:#e6ecd8;
+  --wattle:#c89f7a; --wattle-soft:#f7ead6; --wattle-ink:#7a4e33;
+  --bad:#a8433a; --bad-soft:#f7dcd6; --good:#4f7a3a; --good-soft:#e4edd5;
+  --r-s:#2f5a86; --r-v:#b2453a; --r-o:#4f7a3a; --r-t:#7d4a8a; --r-x:#6a6660; --r-q:#a33d6a;
+  --note:#8a5a8a; --note-soft:#f2e4ee;
+  --rose:#d99a9a; --rose-soft:#f8e1df; --espresso:#5b3a29; --aw1:#fbf3e4; --aw2:#a9bf94; --ging:rgba(143,167,122,.13);
+  --f-head:"Fraunces",Georgia,serif; --f-body:"Lora","Noto Sans Lao",Georgia,serif;
+  --f-hand:"Caveat","Segoe Print",cursive; --f-type:"Lora",Georgia,serif; --f-mono:ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1e1611; --surface:#2a1f18; --sunk:#35281f; --ink:#f3e6d2; --muted:#c3a98f; --line:#4d3a2c;
+  --accent:#a9c394; --accent-ink:#1e1611; --accent-soft:#2f3527;
+  --wattle:#d6b08a; --wattle-soft:#3a2b1e; --wattle-ink:#f0d2ae;
+  --bad:#f0998c; --bad-soft:#40241f; --good:#b0d495; --good-soft:#283222;
+  --r-s:#90b8ea; --r-v:#f59d88; --r-o:#a9d28a; --r-t:#d0a8ec; --r-x:#beb6ac; --r-q:#ee9bc0;
+  --note:#d9b2dc; --note-soft:#352536;
+  --rose:#c98282; --rose-soft:#41292a; --espresso:#120c08; --aw1:#3a2c22; --aw2:#55663f; --ging:rgba(169,195,148,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1e1611; --surface:#2a1f18; --sunk:#35281f; --ink:#f3e6d2; --muted:#c3a98f; --line:#4d3a2c;
+  --accent:#a9c394; --accent-ink:#1e1611; --accent-soft:#2f3527;
+  --wattle:#d6b08a; --wattle-soft:#3a2b1e; --wattle-ink:#f0d2ae;
+  --bad:#f0998c; --bad-soft:#40241f; --good:#b0d495; --good-soft:#283222;
+  --r-s:#90b8ea; --r-v:#f59d88; --r-o:#a9d28a; --r-t:#d0a8ec; --r-x:#beb6ac; --r-q:#ee9bc0;
+  --note:#d9b2dc; --note-soft:#352536;
+  --rose:#c98282; --rose-soft:#41292a; --espresso:#120c08; --aw1:#3a2c22; --aw2:#55663f; --ging:rgba(169,195,148,.06); color-scheme:dark}
+body{background-color:var(--bg);background-image:linear-gradient(90deg,var(--ging) 50%,transparent 50%),linear-gradient(var(--ging) 50%,transparent 50%);background-size:30px 30px;font-size:18px}
+/* awning header */
+.top{background:repeating-linear-gradient(90deg,var(--aw1) 0 34px,var(--aw2) 34px 68px);border-bottom:0;box-shadow:none}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;pointer-events:none;
+  background:radial-gradient(circle at 17px 0,var(--aw1) 16.5px,transparent 17px) 0 0/68px 14px repeat-x,radial-gradient(circle at 17px 0,var(--aw2) 16.5px,transparent 17px) 34px 0/68px 14px repeat-x;filter:drop-shadow(0 3px 2px rgba(60,35,20,.18))}
+body::before{background:var(--aw1)}
+.brand{background:var(--espresso);color:#fbf3e4;padding:5px 16px 5px 6px;border-radius:999px;font-family:var(--f-head);font-weight:600;font-style:italic;font-size:1.12rem;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.brand-mark{font-size:0;width:34px;height:34px;border:0;box-shadow:none;border-radius:50%;background:#fbf3e4 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M38 30c-6-8 6-12 0-20M50 30c-6-8 6-12 0-20M62 30c-6-8 6-12 0-20%22 stroke=%22%23c89f7a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2250%22 cy=%2286%22 rx=%2240%22 ry=%228%22 fill=%22%23e9d6bd%22 stroke=%22%235b3a29%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M78 47c13 0 13 19-3 19%22 stroke=%22%235b3a29%22 stroke-width=%223.5%22 fill=%22none%22/%3E%3Cpath d=%22M22 40h56v16c0 16-12 26-28 26S22 72 22 56z%22 fill=%22%23fff8ec%22 stroke=%22%235b3a29%22 stroke-width=%223%22/%3E%3Cpath d=%22M27 62q23 7 46 0%22 stroke=%22%23d99a9a%22 stroke-width=%224%22 fill=%22none%22/%3E%3Cellipse cx=%2250%22 cy=%2240%22 rx=%2228%22 ry=%226.5%22 fill=%22%23a0704c%22 stroke=%22%235b3a29%22 stroke-width=%223%22/%3E%3Cpath d=%22M50 45c-3-4-9-1-5 3l5 3 5-3c4-4-2-7-5-3z%22 fill=%22%23f3e2c8%22/%3E%3C/svg%3E") center/26px no-repeat}
+.mode{background:var(--espresso);color:#fbf3e4;padding:4px 6px 4px 14px;border-radius:999px;font-family:var(--f-body)}
+.menu-btn{background:var(--espresso);color:#fbf3e4;border:0;border-radius:999px;font-family:var(--f-body)}
+.switch{border-color:rgba(255,255,255,.3)}
+.shell{margin-top:18px}
+/* sidebar = café menu board */
+.side{border-right:0;top:calc(env(safe-area-inset-top,0px) + 74px);height:calc(100vh - 74px - env(safe-area-inset-top,0px))}
+.side::before{content:"~ today's lessons ~";display:block;font-family:var(--f-hand);font-size:1.6rem;color:var(--wattle-ink);text-align:center;margin:0 0 10px}
+.side::after{content:"";display:block;height:90px;margin-top:20px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 70%22%3E%3Cpath d=%22M8 52Q20 18 60 14Q100 18 112 52Q102 60 92 50Q80 36 60 34Q40 36 28 50Q18 60 8 52Z%22 fill=%22%23e2ab62%22 stroke=%22%238a5a2b%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M36 22Q44 34 42 44M60 14Q62 26 60 34M84 22Q76 34 78 44%22 stroke=%22%238a5a2b%22 stroke-width=%222.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M48 20Q50 18 54 18%22 stroke=%22%23f7d9a8%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") left bottom/110px no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Cpath d=%22M30 46h20l3 26h-26z%22 fill=%22%23fff4e2%22 stroke=%22%235b3a29%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8 48Q8 14 40 12Q72 14 72 48Z%22 fill=%22%23c9605a%22 stroke=%22%235b3a29%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2226%22 cy=%2232%22 r=%225%22 fill=%22%23fff4e2%22/%3E%3Ccircle cx=%2246%22 cy=%2224%22 r=%224%22 fill=%22%23fff4e2%22/%3E%3Ccircle cx=%2256%22 cy=%2238%22 r=%225.5%22 fill=%22%23fff4e2%22/%3E%3Ccircle cx=%2238%22 cy=%2240%22 r=%223%22 fill=%22%23fff4e2%22/%3E%3Cellipse cx=%2266%22 cy=%2272%22 rx=%2210%22 ry=%224.2%22 transform=%22rotate%28-20 66 72%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%2214%22 cy=%2272%22 rx=%229%22 ry=%223.8%22 transform=%22rotate%2825 14 72%29%22 fill=%22%238fa77a%22/%3E%3C/svg%3E") right 10px bottom/60px no-repeat;opacity:.95}
+.search{border-radius:999px;background:var(--surface);font-family:var(--f-body)}
+.prog{font-family:var(--f-hand);font-size:1.1rem}
+.prog-bar{border-radius:999px;height:9px;border:1px solid var(--line)}.prog-bar i{background:var(--accent);border-radius:999px}
+.nav-sec h3{font-family:var(--f-hand);font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--wattle-ink);font-weight:600}
+.nav-sec a{border-radius:999px}
+.nav-sec a.on{background:var(--rose-soft);box-shadow:none;border-radius:999px}
+.nav-num{font-family:var(--f-hand);font-size:1rem;color:var(--rose)}
+/* page = paper card with cute corners */
+.page{position:relative;background:var(--surface);border-radius:22px;padding:48px 52px 90px;margin-top:6px;margin-bottom:20px;
+  box-shadow:0 1px 0 var(--line),0 14px 34px rgba(91,58,41,.12);outline:2px dashed var(--line);outline-offset:-12px}
+.page::before{content:"";position:absolute;top:-22px;right:-18px;width:150px;height:150px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 140%22%3E%3Cpath d=%22M8 132C40 100 70 60 132 10%22 stroke=%22%235e7a4c%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M60 78C70 60 92 56 104 60%22 stroke=%22%235e7a4c%22 stroke-width=%222.5%22 fill=%22none%22/%3E%3Cellipse cx=%2230%22 cy=%22104%22 rx=%2212%22 ry=%225.0%22 transform=%22rotate%28-70 30 104%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%2240%22 cy=%2292%22 rx=%2212%22 ry=%225.0%22 transform=%22rotate%2820 40 92%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%2258%22 cy=%2280%22 rx=%2212%22 ry=%225.0%22 transform=%22rotate%28-60 58 80%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%2276%22 cy=%2258%22 rx=%2212%22 ry=%225.0%22 transform=%22rotate%2815 76 58%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%2290%22 cy=%2246%22 rx=%2212%22 ry=%225.0%22 transform=%22rotate%28-55 90 46%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%2284%22 cy=%2256%22 rx=%229%22 ry=%223.8%22 transform=%22rotate%2830 84 56%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%22110%22 cy=%2230%22 rx=%2212%22 ry=%225.0%22 transform=%22rotate%2810 110 30%29%22 fill=%22%238fa77a%22/%3E%3Ccircle cx=%22124.0%22 cy=%2222.0%22 r=%224.5%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%22119.9%22 cy=%2227.7%22 r=%224.5%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%22113.1%22 cy=%2225.5%22 r=%224.5%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%22113.1%22 cy=%2218.5%22 r=%224.5%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%22119.9%22 cy=%2216.3%22 r=%224.5%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%22118%22 cy=%2222%22 r=%223.6%22 fill=%22%23f2d48a%22/%3E%3Ccircle cx=%22109.5%22 cy=%2260.0%22 r=%224.1%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22105.7%22 cy=%2265.2%22 r=%224.1%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%2299.6%22 cy=%2263.2%22 r=%224.1%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%2299.6%22 cy=%2256.8%22 r=%224.1%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22105.7%22 cy=%2254.8%22 r=%224.1%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22104%22 cy=%2260%22 r=%223.3%22 fill=%22%23f2d48a%22/%3E%3Ccircle cx=%2275.0%22 cy=%2268.0%22 r=%223.8%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%2271.5%22 cy=%2272.8%22 r=%223.8%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%2266.0%22 cy=%2270.9%22 r=%223.8%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%2266.0%22 cy=%2265.1%22 r=%223.8%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%2271.5%22 cy=%2263.2%22 r=%223.8%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%2270%22 cy=%2268%22 r=%223.0%22 fill=%22%23f2d48a%22/%3E%3Ccircle cx=%22130.0%22 cy=%2240.0%22 r=%223.0%22 fill=%22%23fff8ec%22/%3E%3Ccircle cx=%22127.2%22 cy=%2243.8%22 r=%223.0%22 fill=%22%23fff8ec%22/%3E%3Ccircle cx=%22122.8%22 cy=%2242.4%22 r=%223.0%22 fill=%22%23fff8ec%22/%3E%3Ccircle cx=%22122.8%22 cy=%2237.6%22 r=%223.0%22 fill=%22%23fff8ec%22/%3E%3Ccircle cx=%22127.2%22 cy=%2236.2%22 r=%223.0%22 fill=%22%23fff8ec%22/%3E%3Ccircle cx=%22126%22 cy=%2240%22 r=%222.4%22 fill=%22%23d99a9a%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;transform:scaleX(-1)}
+.page::after{content:"";position:absolute;bottom:14px;right:22px;width:88px;height:88px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M38 30c-6-8 6-12 0-20M50 30c-6-8 6-12 0-20M62 30c-6-8 6-12 0-20%22 stroke=%22%23c89f7a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2250%22 cy=%2286%22 rx=%2240%22 ry=%228%22 fill=%22%23e9d6bd%22 stroke=%22%235b3a29%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M78 47c13 0 13 19-3 19%22 stroke=%22%235b3a29%22 stroke-width=%223.5%22 fill=%22none%22/%3E%3Cpath d=%22M22 40h56v16c0 16-12 26-28 26S22 72 22 56z%22 fill=%22%23fff8ec%22 stroke=%22%235b3a29%22 stroke-width=%223%22/%3E%3Cpath d=%22M27 62q23 7 46 0%22 stroke=%22%23d99a9a%22 stroke-width=%224%22 fill=%22none%22/%3E%3Cellipse cx=%2250%22 cy=%2240%22 rx=%2228%22 ry=%226.5%22 fill=%22%23a0704c%22 stroke=%22%235b3a29%22 stroke-width=%223%22/%3E%3Cpath d=%22M50 45c-3-4-9-1-5 3l5 3 5-3c4-4-2-7-5-3z%22 fill=%22%23f3e2c8%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.crumb{font-family:var(--f-hand);font-size:1.35rem;letter-spacing:0;text-transform:none;color:var(--rose)}
+.page h1{font-family:var(--f-head);font-weight:600;font-variation-settings:"SOFT" 100;font-size:clamp(2rem,5vw,3rem);color:var(--ink);padding-right:90px}
+.page h1::after{content:"";display:block;width:200px;height:26px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 26%22%3E%3Cpath d=%22M4 14Q30 2 56 14T100 14T144 14T196 14%22 stroke=%22%238fa77a%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cellipse cx=%2230%22 cy=%228%22 rx=%227%22 ry=%222.9%22 transform=%22rotate%28-25 30 8%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%2262%22 cy=%2220%22 rx=%227%22 ry=%222.9%22 transform=%22rotate%2825 62 20%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%22138%22 cy=%228%22 rx=%227%22 ry=%222.9%22 transform=%22rotate%28-25 138 8%29%22 fill=%22%238fa77a%22/%3E%3Cellipse cx=%22170%22 cy=%2220%22 rx=%227%22 ry=%222.9%22 transform=%22rotate%2825 170 20%29%22 fill=%22%238fa77a%22/%3E%3Cpath d=%22M100 22c-6-6-14-1-8 5l8 6 8-6c6-6-2-11-8-5z%22 transform=%22translate%280 -9%29%22 fill=%22%23d99a9a%22/%3E%3Ccircle cx=%2283.4%22 cy=%2213.0%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%2281.1%22 cy=%2216.2%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%2277.2%22 cy=%2215.0%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%2277.2%22 cy=%2211.0%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%2281.1%22 cy=%229.8%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%2280%22 cy=%2213%22 r=%222.0%22 fill=%22%23f2d48a%22/%3E%3Ccircle cx=%22123.4%22 cy=%2213.0%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22121.1%22 cy=%2216.2%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22117.2%22 cy=%2215.0%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22117.2%22 cy=%2211.0%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22121.1%22 cy=%229.8%22 r=%222.5%22 fill=%22%23f1c4c4%22/%3E%3Ccircle cx=%22120%22 cy=%2213%22 r=%222.0%22 fill=%22%23f2d48a%22/%3E%3C/svg%3E") left center/contain no-repeat}
+.lede{font-family:var(--f-hand);font-style:normal;font-size:1.45rem;color:var(--muted);line-height:1.3}
+.page h2{font-family:var(--f-head);font-style:italic;font-weight:600;font-variation-settings:"SOFT" 100;border-bottom:0;padding-bottom:0}
+.page h2::before{content:"";display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M4 20C6 10 12 5 21 4C20 13 15 19 4 20Z%22 fill=%22%238fa77a%22/%3E%3Cpath d=%22M5 19L16 9%22 stroke=%22%235e7a4c%22 stroke-width=%221.6%22/%3E%3C/svg%3E") center/contain no-repeat}
+.page h2.story-h::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cellipse cx=%2212%22 cy=%2212%22 rx=%227%22 ry=%229.5%22 transform=%22rotate%2830 12 12%29%22 fill=%22%237a4e33%22/%3E%3Cpath d=%22M8 5q6 7 0 14%22 transform=%22rotate%2830 12 12%29 translate%284 0%29%22 stroke=%22%23c89f7a%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3C/svg%3E")}
+.story-h small{font-family:var(--f-hand);font-style:normal;font-size:1.2rem}
+/* examples, tips, recipe cards */
+.ex li{border-radius:12px;border:1px solid var(--line);box-shadow:none;background:var(--surface)}
+.ex li small{font-family:var(--f-hand);font-style:normal;font-size:1.05rem}
+.pat{position:relative;border:0;border-top:5px solid var(--rose);border-radius:6px;padding:20px 18px 16px;margin-top:8px;
+  background:repeating-linear-gradient(var(--wattle-soft) 0 29px,var(--line) 29px 30px);box-shadow:0 6px 14px rgba(91,58,41,.12)}
+.pat::before{content:"";position:absolute;top:-16px;left:50%;width:84px;height:22px;margin-left:-42px;transform:rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(217,154,154,.75) 0 6px,rgba(248,225,223,.75) 6px 12px)}
+.pat-k{font-family:var(--f-hand);font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--wattle-ink);font-weight:600}
+.pat-k::before{content:"recipe: "}
+.pat-f{font-family:var(--f-head);font-style:italic;font-weight:600}
+.pat .ex li{background:var(--surface)}
+.tip{position:relative;border:0;border-radius:14px;background:var(--accent-soft);padding:14px 16px 14px 62px}
+.tip::before{content:"";position:absolute;left:12px;top:12px;width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M38 30c-6-8 6-12 0-20M50 30c-6-8 6-12 0-20M62 30c-6-8 6-12 0-20%22 stroke=%22%23c89f7a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2250%22 cy=%2286%22 rx=%2240%22 ry=%228%22 fill=%22%23e9d6bd%22 stroke=%22%235b3a29%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M78 47c13 0 13 19-3 19%22 stroke=%22%235b3a29%22 stroke-width=%223.5%22 fill=%22none%22/%3E%3Cpath d=%22M22 40h56v16c0 16-12 26-28 26S22 72 22 56z%22 fill=%22%23fff8ec%22 stroke=%22%235b3a29%22 stroke-width=%223%22/%3E%3Cpath d=%22M27 62q23 7 46 0%22 stroke=%22%23d99a9a%22 stroke-width=%224%22 fill=%22none%22/%3E%3Cellipse cx=%2250%22 cy=%2240%22 rx=%2228%22 ry=%226.5%22 fill=%22%23a0704c%22 stroke=%22%235b3a29%22 stroke-width=%223%22/%3E%3Cpath d=%22M50 45c-3-4-9-1-5 3l5 3 5-3c4-4-2-7-5-3z%22 fill=%22%23f3e2c8%22/%3E%3C/svg%3E") center/contain no-repeat}
+.tip-k{font-family:var(--f-hand);font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--accent);font-weight:600}
+.bad .w,.bad .r{border-radius:10px}
+.bad-h{font-family:var(--f-hand);font-size:1.15rem;letter-spacing:0;text-transform:none}
+.tbl{border:1px solid var(--line);border-radius:14px}
+th{font-family:var(--f-hand);font-size:1.1rem;font-weight:600;text-transform:none;letter-spacing:0;background:var(--wattle-soft);color:var(--wattle-ink)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sunk) 40%,transparent)}
+.check details{border-radius:12px;border:1px dashed var(--line)}
+.dlg{border:1px solid var(--line);border-radius:16px}
+.dlg b{font-family:var(--f-hand);font-size:1.1rem;font-weight:600}
+.tr{border-radius:10px;font-family:var(--f-body);font-size:.85rem}
+.tr code{font-family:var(--f-mono)}
+.note{border-radius:12px}.note-k{font-family:var(--f-hand);font-size:1.2rem;text-transform:none;letter-spacing:0}
+.fig{border:1px solid var(--line);border-radius:14px}
+.bld{border:1px solid var(--line);border-radius:18px}
+.bld label{font-family:var(--f-hand);font-size:1.15rem;letter-spacing:0;color:var(--wattle-ink)}
+.bld select{border-radius:10px}
+.seg button{border-radius:999px;font-family:var(--f-body)}
+.out{border-radius:14px;font-family:var(--f-head);border:1px dashed var(--line);background:var(--wattle-soft)}
+.why{font-family:var(--f-hand);font-style:normal;font-size:1.2rem}
+.pager a{border:1px solid var(--line);border-radius:999px;font-family:var(--f-head);font-weight:600;padding:12px 22px}
+.pager a small{font-family:var(--f-hand);font-size:1rem;letter-spacing:0;text-transform:none}
+.done-btn{border-radius:999px;font-family:var(--f-hand);font-size:1.25rem;letter-spacing:0;padding:6px 22px}
+.card{border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 14px rgba(91,58,41,.08)}
+.card h3{font-family:var(--f-head);font-style:italic}
+.known{border:0;border-radius:16px;background:var(--espresso);color:#fbf3e4;font-family:var(--f-hand);font-size:2rem;box-shadow:inset 0 0 0 6px #7a4e33}
+.known .r-s{color:#9cc0f0}.known .r-v{color:#ffab95}.known .r-o{color:#b6e08f}.known .r-t{color:#dcb8f5}
+.chip{border-radius:999px;font-family:var(--f-body)}
+.tbtn{border-radius:999px;font-family:var(--f-body)}
+/* polaroid story panels */
+.story{gap:22px 18px;padding-top:10px}
+.panel{position:relative;overflow:visible;border:0;border-radius:4px;background:#fffdf8;padding:10px 10px 0;box-shadow:0 8px 18px rgba(91,58,41,.16)}
+.panel:nth-child(odd){transform:rotate(-.7deg)}.panel:nth-child(even){transform:rotate(.6deg)}
+.panel::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:20px;margin-left:-37px;transform:rotate(-4deg);background:rgba(169,191,148,.7);z-index:1}
+.panel:nth-child(even)::before{background:rgba(217,154,154,.7);transform:rotate(3deg)}
+.panel svg{border:0;border-radius:2px}
+.panel figcaption{color:#3b2a20}
+.panel figcaption::before{border:0;background:#d99a9a;color:#fffdf8;font-family:var(--f-hand);font-size:1rem}
+.panel .tr{color:#7b6352;border-color:#dcc6a8}
+.panel .r-s{color:#2f5a86}.panel .r-v{color:#b2453a}.panel .r-o{color:#4f7a3a}.panel .r-t{color:#7d4a8a}
+@media (max-width:860px){.shell .side{top:calc(env(safe-area-inset-top,0px) + 66px)}}
+@media (max-width:640px){
+  .page{padding:34px 20px 80px;border-radius:16px;outline-offset:-8px}
+  .page::before{width:96px;height:96px;top:-14px;right:-8px}
+  .page::after{width:64px;height:64px}
+  .page h1{padding-right:40px}
+  .mode{padding:4px}
+}
+.tr.has{border:0;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--accent-soft);padding:6px 12px;font-family:var(--f-lao)}
+.tr.has .lao{font-family:var(--f-lao);font-size:1rem;line-height:1.75;color:var(--ink)}
+.panel .tr.has{background:#eef2e4;border-left-color:#8fa77a}.panel .tr.has .lao{color:#3b2a20}
+td:last-child{font-family:var(--f-body),var(--f-lao)}
+@media (prefers-reduced-motion:reduce){.panel{transform:none!important}}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:inline-block}
+  .side{display:none;position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + 53px);left:0;right:0;bottom:0;height:auto;background:var(--bg);border-right:0;padding-right:max(16px,env(safe-area-inset-right,0px))}
+  body.nav-open .side{display:block}
+  .mode-l{display:none}
+  .bld-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .bad{grid-template-columns:minmax(0,1fr)}
+  .bad .r{margin-bottom:6px}
+  .bad-h:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="top-in">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>
+  <a class="brand" href="#home"><span class="brand-mark">Ab</span><span>English Foundations</span></a>
+  <span class="top-sp"></span>
+  <span class="mode"><span class="mode-l">Editing view</span>
+    <button class="switch" id="editSw" role="switch" aria-checked="true" aria-label="Editing view: show translation spots and draft notes"></button></span>
+</div></header>
+
+<div class="shell">
+  <aside class="side" id="side" aria-label="All lessons">
+    <input class="search" id="search" type="search" placeholder="Find a lesson" aria-label="Find a lesson">
+    <div class="prog" id="prog"></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main><article class="page" id="page"></article></main>
+</div>
+
+<script>
+/* =====================================================================
+   CONTENT
+   Every block with "en" text (exp, tip) gets a translation spot.
+   To add Lao later, put the text in  lao:"..."  on that block.
+   Inline marks:  **bold**   {s|subject} {v|verb} {o|object} {t|time}
+                  {x|helper word} {q|question word}
+   ===================================================================== */
+const SECTIONS = [
+{ id:"start", title:"Start here", pages:[
+  { id:"home", title:"Welcome", sum:"What these notes are and how to use them.", home:true }
+]},
+
+{ id:"blocks", title:"1. Sentence building blocks", pages:[
+  { id:"word-order", title:"Word order: who, action, what", sum:"The basic shape of an English sentence.", blocks:[
+    {exp:"Most English sentences use the same order. First **who**. Then **the action**. Then **what** or **where**."},
+    {exp:"The **subject** is the person or thing that does the action. The **verb** is the action. The **object** is the thing the action happens to."},
+    {pat:"{s|Who} + {v|action} + {o|what}", ex:["{s|I} {v|drink} {o|coffee}.","{s|My boss} {v|needs} {o|help}.","{s|We} {v|watch} {o|TV}."]},
+    {exp:"Put words about **time** at the end. If you have a place and a time, the place comes first, then the time."},
+    {pat:"{s|Who} + {v|action} + {o|what / where} + {t|when}", ex:["{s|I} {v|want to go} {o|to Coles} {t|tomorrow}.","{s|She} {v|works} {o|at a café} {t|on Saturday}.","{s|We} {v|eat} {o|at home} {t|every night}."]},
+    {tip:"English always needs a subject. Say “**It** is hot”, not “Is hot”. Say “**I** am tired”, not “Tired”."},
+    {bad:[["Coffee I drink.","I drink coffee."],["Is raining.","It is raining."],["I on Sunday go to the beach.","I go to the beach on Sunday."]]},
+    {check:[["Put in order: coffee / I / like","I like coffee."],["Put in order: the bus / takes / she","She takes the bus."],["Put in order: on Monday / we / at home / eat","We eat at home on Monday."]]}
+  ]},
+  { id:"pronouns", title:"Pronouns: I, me, my", sum:"Short words we use instead of names.", blocks:[
+    {exp:"A **pronoun** is a short word we use instead of a name. Use it when the listener already knows who you mean."},
+    {exp:"Use the first column before the verb. Use the second column after the verb. Use the third column before a thing to show who owns it."},
+    {table:[["Does the action","Gets the action","Owns it"],["I","me","my"],["you","you","your"],["he","him","his"],["she","her","her"],["it","it","its"],["we","us","our"],["they","them","their"]]},
+    {ex:["{s|I} {v|love} {o|him}.","{s|He} {v|loves} {o|me}.","{s|She} {v|calls} {o|her mum} {t|every day}.","{s|They} {v|like} {o|our house}."]},
+    {exp:"**He** is for a man or a boy. **She** is for a woman or a girl. **It** is for a thing or an animal. **They** is for two or more people or things."},
+    {note:"Guess: Lao and Thai do not change pronouns for man and woman in the same way, so he / she mix-ups are very common. Please check this matches her mistakes."},
+    {bad:[["Me go to work.","I go to work."],["He is my sister.","She is my sister."],["I call she.","I call her."]]},
+    {check:[["___ is my brother. (He / Him)","He"],["Can you help ___? (I / me)","me"],["This is ___ car. (we / our)","our"]]}
+  ]},
+  { id:"plurals", title:"Nouns and plurals", sum:"One thing, many things, and things we cannot count.", blocks:[
+    {exp:"A **noun** is a person, a place or a thing: mum, Coles, phone, bread."},
+    {exp:"One thing is **singular**. Two or more things is **plural**. For most words, add **-s** to make the plural."},
+    {table:[["Rule","One","Two or more"],["Most words: add -s","apple, car","apples, cars"],["Ends in s, sh, ch, x: add -es","bus, dish, watch, box","buses, dishes, watches, boxes"],["Ends in a consonant + y: change y to -ies","baby, party","babies, parties"],["Special words: learn them","man, woman, child, person, foot, tooth","men, women, children, people, feet, teeth"]]},
+    {exp:"Some things we cannot count one by one. They have no plural and no “a”: water, rice, milk, money, bread, time, information. Use **some** or **a lot of** with them."},
+    {ex:["I need **some** milk.","We have **a lot of** time.","Can I have **two bottles of** water?"]},
+    {tip:"Use **many** with things you can count: many people. Use **much** with things you cannot count: How much money?"},
+    {bad:[["two apple","two apples"],["three childs","three children"],["I want a rice.","I want some rice."],["many money","a lot of money"]]},
+    {check:[["one bus, two ___","buses"],["one person, five ___","people"],["Fix it: I need a water.","I need some water. / I need a bottle of water."]]}
+  ]},
+  { id:"articles", title:"a, an and the", sum:"Small words before nouns.", blocks:[
+    {exp:"Use **a** or **an** for one thing when it is new to the listener, or when it can be any one."},
+    {exp:"Use **an** before a vowel sound (a, e, i, o, u). Use **a** before all other sounds."},
+    {ex:["**a** banana, **a** car, **a** job","**an** apple, **an** egg, **an** orange","**an** hour // the h is silent, so it starts with a vowel sound"]},
+    {exp:"Use **the** when you and the listener both know which one. Also use **the** when there is only one."},
+    {ex:["I have **a** dog. **The** dog is very big. // first time: a. Second time: the.","Can you close **the** door? // we both know which door","**The** sun is hot today."]},
+    {exp:"Use **no word** for things in general, and for most names of people, cities, countries and shops."},
+    {ex:["I like dogs.","Rice is cheap.","I go to Coles.","She lives in Australia."]},
+    {table:[["a / an","the","no word"],["one thing, new or any one","we both know which one","things in general, names"],["I need **a** pen.","Where is **the** pen?","Pens are cheap. I go to Kmart."]]},
+    {tip:"Some everyday places use **the**: the doctor, the bank, the beach, the shops. But these use no word: go to work, go to school, go home, go to bed."},
+    {bad:[["I am nurse.","I am a nurse."],["a apple","an apple"],["I go to the Coles.","I go to Coles."],["I go to the home.","I go home."]]},
+    {check:[["I want ___ apple.","an"],["Can you close ___ door?","the"],["She is ___ teacher.","a"]]}
+  ]},
+  { id:"adjectives", title:"Describing words", sum:"Words like big, cheap and tired.", blocks:[
+    {exp:"An **adjective** describes a noun: big, small, hot, cold, cheap, happy, tired."},
+    {exp:"Put the adjective **before** the noun. Or put it **after** am, is or are."},
+    {pat:"a + adjective + noun", ex:["a **big** house","a **cheap** phone","a **hot** day"]},
+    {pat:"{s|who / what} + {v|am / is / are} + adjective", ex:["{s|The house} {v|is} **big**.","{s|I} {v|am} **tired**.","{s|The apples} {v|are} **cheap** today."]},
+    {exp:"Adjectives never change. They do not get -s for plural."},
+    {tip:"**Very** makes it stronger: very hot. **Too** means more than you want: It is **too** hot to walk."},
+    {bad:[["a house big","a big house"],["two bigs houses","two big houses"],["I tired.","I am tired."]]},
+    {check:[["Put in order: car / a / new","a new car"],["Fix it: The shoes is expensives.","The shoes are expensive."]]}
+  ]}
+]},
+
+{ id:"verbs", title:"2. Three key verbs", pages:[
+  { id:"be", title:"Be: am, is, are", sum:"The most common verb in English.", blocks:[
+    {exp:"**Be** is the most common verb. Use it to say who you are, how you feel, where you are, and what something is like."},
+    {table:[["Who","Be","Short form"],["I","am","I'm"],["he, she, it","is","he's, she's, it's"],["you, we, they","are","you're, we're, they're"]]},
+    {ex:["{s|I} {v|am} from Laos. // where you are from","{s|She} {v|is} a nurse. // a job","{s|We} {v|are} tired. // a feeling","{s|The shop} {v|is} closed. // what it is like","{s|My keys} {v|are} in the car. // a place"]},
+    {exp:"When we speak, we usually join the words: I'm, you're, he's, she's, it's, we're, they're."},
+    {h:"In the past: was and were"},
+    {table:[["Who","Past"],["I, he, she, it","was"],["you, we, they","were"]]},
+    {ex:["{s|I} {v|was} sick {t|yesterday}.","{s|They} {v|were} at home {t|last night}."]},
+    {tip:"Do not put am, is or are before another action verb. Say “I live in Australia”, not “I am live in Australia”."},
+    {bad:[["She are happy.","She is happy."],["I am live in Australia.","I live in Australia."],["I am agree.","I agree."]]},
+    {check:[["They ___ at work. (am / is / are)","are"],["My son ___ ten. (am / is / are)","is"],["I ___ tired yesterday. (was / were)","was"]]}
+  ]},
+  { id:"have", title:"Have, has, and there is", sum:"Owning things, and saying what is in a place.", blocks:[
+    {exp:"Use **have** to talk about things you own, your family, and some daily things like breakfast or a shower."},
+    {table:[["Who","Have"],["I, you, we, they","have"],["he, she, it","has"]]},
+    {ex:["{s|I} {v|have} {o|two brothers}.","{s|She} {v|has} {o|a car}.","{s|He} {v|has} {o|a headache}.","{s|I} {v|have} {o|breakfast} {t|at 7}."]},
+    {exp:"**Have to** + action means you must do it."},
+    {ex:["{s|I} {v|have to work} {t|tomorrow}.","{s|She} {v|has to pay} {o|the bill}."]},
+    {tip:"Australians often say **have got**. It means the same as have: I've got a cold. She's got a new job."},
+    {h:"There is and there are"},
+    {exp:"To say something is in a place, use **there is** for one thing and **there are** for two or more. Do not use have for this."},
+    {ex:["**There is** a bus stop near my house.","**There are** a lot of people at the beach.","**Is there** a toilet here?"]},
+    {note:"Guess: Lao uses one word (ມີ) for both “have” and “there is”, so “Have many people at Coles” is a likely mistake. Please confirm."},
+    {bad:[["He have a car.","He has a car."],["Have a lot of people at Coles.","There are a lot of people at Coles."],["I have 30 years.","I am 30. / I am 30 years old."]]},
+    {check:[["My mum ___ three sisters. (have / has)","has"],["___ a park near here. (There is / Have)","There is"]]}
+  ]},
+  { id:"do", title:"Do and does: the helper", sum:"The small word that makes questions and negatives.", blocks:[
+    {exp:"**Do** can be a normal action: I do my homework. I do the dishes."},
+    {exp:"**Do** is also a helper word. Use it to make questions and “no” sentences with most verbs."},
+    {table:[["Who","Question","No sentence"],["I, you, we, they","Do you …?","I don't …"],["he, she, it","Does she …?","She doesn't …"],["everyone, in the past","Did you …?","I didn't …"]]},
+    {ex:["{x|Do} {s|you} {v|like} {o|coffee}?","{s|I} {x|don't} {v|eat} {o|meat}.","{x|Does} {s|she} {v|work} {t|today}?","{s|He} {x|doesn't} {v|drive}.","{x|Did} {s|you} {v|call} {o|Mum}?"]},
+    {exp:"After do, does or did, the main verb goes back to its simple form. No -s. No -ed."},
+    {bad:[["She doesn't works.","She doesn't work."],["Did you went?","Did you go?"],["Does he likes it?","Does he like it?"]]},
+    {check:[["___ you speak English? (Do / Does)","Do"],["He ___ like fish. (don't / doesn't)","doesn't"],["Fix it: Did she called you?","Did she call you?"]]}
+  ]}
+]},
+
+{ id:"time", title:"3. Time: past, present, future", pages:[
+  { id:"time-map", title:"The time map", sum:"Four verb forms that cover most daily talk.", blocks:[
+    {exp:"English changes the verb to show **when** something happens. Learn these four forms first."},
+    {svg:"timeline"},
+    {table:[["When","Form","Example","Time words"],["Again and again","work / works","I work every day.","every day, usually, often, never"],["Right now","am / is / are + -ing","I am working now.","now, right now, at the moment"],["Before now, finished","worked (or a special form)","I worked yesterday.","yesterday, last week, two days ago"],["After now","will + verb, going to + verb","I will work tomorrow.","tomorrow, next week, later, soon"]]},
+    {tip:"Listen for the time word. It tells you which form to use."}
+  ]},
+  { id:"present-simple", title:"Present simple: habits and facts", sum:"Things you do again and again.", blocks:[
+    {exp:"Use the **present simple** for things you do again and again, and for things that are always true."},
+    {exp:"With **he, she, it** or one person (my mum, the shop), add **-s** to the verb."},
+    {table:[["Who","Verb"],["I, you, we, they","work"],["he, she, it","works"]]},
+    {table:[["Spelling","Example"],["Most verbs: add -s","work → works, eat → eats"],["Ends in s, sh, ch, x, o: add -es","watch → watches, go → goes, do → does"],["Consonant + y: change to -ies","study → studies"],["Special","have → has"]]},
+    {ex:["{s|I} {v|work} {o|at a restaurant}.","{s|She} {v|catches} {o|the bus} {t|every day}.","{s|My son} {v|goes} {o|to school}.","{s|Coles} {v|closes} {t|at 10 pm}."]},
+    {h:"How often"},
+    {exp:"Words like always, usually, often, sometimes and never go **before** the action. But they go **after** am, is and are."},
+    {ex:["{s|I} **usually** {v|cook} {o|dinner}.","{s|He} **never** {v|drinks} {o|coffee}.","{s|I} {v|am} **always** tired on Monday."]},
+    {pat:"{s|Who} + {v|verb (+s)} + {o|what} + {t|how often}", ex:["{s|I} {v|call} {o|my mum} {t|every Sunday}.","{s|She} {v|cleans} {o|the house} {t|on Saturday}."]},
+    {bad:[["He work every day.","He works every day."],["She go to school.","She goes to school."],["I am work at Coles.","I work at Coles."]]},
+    {check:[["My sister ___ in Perth. (live / lives)","lives"],["We ___ rice every day. (eat / eats)","eat"],["Put in order: coffee / never / I / drink","I never drink coffee."]]}
+  ]},
+  { id:"present-continuous", title:"Present continuous: right now", sum:"Actions happening at this moment.", blocks:[
+    {exp:"Use **am, is, are + verb-ing** for an action that is happening now."},
+    {table:[["Who","Form"],["I","am cooking"],["he, she, it","is cooking"],["you, we, they","are cooking"]]},
+    {table:[["Spelling","Example"],["Most verbs: add -ing","cook → cooking, eat → eating"],["Ends in e: drop the e","make → making, come → coming"],["Short word, one vowel + one consonant: double it","sit → sitting, run → running, swim → swimming"]]},
+    {ex:["{s|I} {v|am cooking} {o|dinner}.","{s|She} {v|is talking} {o|on the phone}.","{s|We} {v|are waiting} {o|for the bus}.","{s|It} {v|is raining}."]},
+    {tip:"Some verbs are about the mind or feelings, not actions. We do not use -ing with them: like, love, want, need, know, understand. Say “I want a coffee”, not “I am wanting a coffee”."},
+    {bad:[["I cooking.","I am cooking."],["She is cook.","She is cooking."],["I am knowing him.","I know him."]]},
+    {check:[["Look! It ___. (rain)","is raining"],["They ___ TV now. (watch)","are watching"],["Present simple or continuous? I ___ to work every day. (drive)","drive"]]}
+  ]},
+  { id:"past-simple", title:"Past simple: finished actions", sum:"Things that started and ended before now.", blocks:[
+    {exp:"Use the **past simple** for actions that happened and finished before now."},
+    {exp:"For most verbs, add **-ed**. The form is the same for everyone: I, you, he, she, we, they."},
+    {ex:["{s|I} {v|worked} {t|yesterday}.","{s|She} {v|called} {o|me} {t|last night}.","{s|We} {v|watched} {o|a movie}."]},
+    {table:[["Spelling","Example"],["Most verbs: add -ed","work → worked, call → called"],["Ends in e: add -d","live → lived, like → liked"],["Consonant + y: change to -ied","study → studied, try → tried"],["Short word, one vowel + one consonant: double it","stop → stopped, plan → planned"]]},
+    {exp:"Many common verbs are **irregular**. They have a special past form. You need to learn these by heart."},
+    {table:[["Verb","Past","Verb","Past"],["go","went","buy","bought"],["have","had","see","saw"],["do","did","come","came"],["eat","ate","get","got"],["make","made","take","took"],["say","said","give","gave"],["drink","drank","sleep","slept"],["feel","felt","leave","left"],["pay","paid","tell","told"],["know","knew","think","thought"],["find","found","sit","sat"],["meet","met","speak","spoke"],["drive","drove","forget","forgot"],["write","wrote","read","read (say “red”)"]]},
+    {exp:"For questions and “no” sentences, use **did** or **didn't** + the simple verb."},
+    {ex:["{s|I} {x|didn't} {v|go}.","{x|Did} {s|you} {v|eat}?","{q|Where} {x|did} {s|you} {v|buy} {o|it}?"]},
+    {bad:[["Yesterday I go to Coles.","Yesterday I went to Coles."],["I didn't went.","I didn't go."],["I buyed a phone.","I bought a phone."]]},
+    {check:[["Last week I ___ my friend. (meet)","met"],["She ___ English yesterday. (study)","studied"],["Fix it: Did you saw it?","Did you see it?"]]}
+  ]},
+  { id:"future", title:"Future: will and going to", sum:"Plans, promises and guesses.", blocks:[
+    {exp:"Use **will + verb** for a decision you make right now, a promise, or a guess about the future."},
+    {ex:["{s|I} {v|will call} {o|you} {t|later}. // a promise","{s|It} {v|will be} hot {t|tomorrow}. // a guess","{s|I}{v|'ll help} {o|you}. // a decision now"]},
+    {exp:"Use **am / is / are + going to + verb** for a plan you made before now."},
+    {ex:["{s|I} {v|am going to visit} {o|my sister} {t|on Sunday}.","{s|We} {v|are going to buy} {o|a new car}.","Look at the clouds. {s|It} {v|is going to rain}."]},
+    {table:[["Use","Form","Example"],["Decision now","will","The phone is ringing. I'll get it."],["Promise","will","I will pay you back."],["Plan made before","going to","I'm going to see the doctor on Friday."],["Clear sign","going to","Be careful! You're going to fall."]]},
+    {tip:"Both are OK in many sentences. If you are not sure, use going to for plans, and will for everything else."},
+    {h:"You already know this one"},
+    {exp:"“I want to go to Coles tomorrow” talks about the future, but **want** is a present verb. Put another verb after **want to, need to** or **have to**."},
+    {pat:"{s|Who} + {v|want to / need to / have to} + {v|verb} + {t|when}", ex:["{s|I} {v|want to go} {o|to Coles} {t|tomorrow}.","{s|I} {v|need to buy} {o|milk} {t|today}.","{s|She} {v|has to work} {t|on Sunday}."]},
+    {bad:[["I will to go.","I will go."],["I going to buy it.","I am going to buy it."],["I will going.","I will go."]]},
+    {check:[["Plan made before: I ___ my mum on Saturday. (visit)","am going to visit"],["Decision now: “I'm cold.” “I ___ close the window.”","'ll (will)"]]}
+  ]}
+]},
+
+{ id:"qn", title:"4. Questions and saying no", pages:[
+  { id:"negatives", title:"Saying no", sum:"Making “no” sentences with not, don't and didn't.", blocks:[
+    {exp:"Put **not** after am, is, are, was, were, will and can. For other verbs, put **don't, doesn't** or **didn't** before the verb."},
+    {table:[["Form","Yes sentence","No sentence"],["be","I am happy. She is here.","I'm not happy. She isn't here."],["present","I like it. He likes it.","I don't like it. He doesn't like it."],["right now","I am working.","I'm not working."],["past","I went. It was good.","I didn't go. It wasn't good."],["future","I will go. I'm going to go.","I won't go. I'm not going to go."],["can","I can swim.","I can't swim."]]},
+    {tip:"Use only one “no” word. Say “I don't have any money”, not “I don't have no money”."},
+    {bad:[["I no like it.","I don't like it."],["She not here.","She isn't here."],["He don't eat meat.","He doesn't eat meat."]]},
+    {check:[["Make it a no sentence: They are at home.","They aren't at home."],["Make it a no sentence: She works today.","She doesn't work today."],["Make it a no sentence: I bought it.","I didn't buy it."]]}
+  ]},
+  { id:"yes-no", title:"Yes / no questions", sum:"Questions you answer with yes or no.", blocks:[
+    {exp:"To make a question, move the helper word to the front: am, is, are, do, does, did, will or can."},
+    {table:[["Sentence","Question","Short answer"],["She is at home.","**Is** she at home?","Yes, she is. / No, she isn't."],["You like tea.","**Do** you like tea?","Yes, I do. / No, I don't."],["He works today.","**Does** he work today?","Yes, he does. / No, he doesn't."],["They went home.","**Did** they go home?","Yes, they did. / No, they didn't."],["You will come.","**Will** you come?","Yes, I will. / No, I won't."],["You can drive.","**Can** you drive?","Yes, I can. / No, I can't."]]},
+    {tip:"Your voice goes **up** at the end of a yes / no question."},
+    {tip:"A short answer like “Yes, I do” sounds more natural and polite than only “Yes”."},
+    {bad:[["Does she works?","Does she work?"],["Yes, I like.","Yes, I do."],["Are you like coffee?","Do you like coffee?"]]},
+    {check:[["Make a question: You are hungry.","Are you hungry?"],["Make a question: She speaks Thai.","Does she speak Thai?"],["Make a question: They saw it.","Did they see it?"]]}
+  ]},
+  { id:"wh-questions", title:"Question words", sum:"What, where, when, who, why, how.", blocks:[
+    {exp:"Use the same order as a yes / no question, but put the question word first."},
+    {pat:"{q|Question word} + {x|helper} + {s|who} + {v|verb} + …?", ex:["{q|Where} {x|do} {s|you} {v|work}?","{q|What} {x|did} {s|she} {v|buy}?","{q|When} {x|will} {s|they} {v|arrive}?"]},
+    {table:[["Word","Asks about","Example"],["What","a thing","What do you want?"],["Where","a place","Where is the toilet?"],["When","a time","When does the shop open?"],["What time","clock time","What time is it?"],["Who","a person","Who is that?"],["Why","a reason","Why are you sad? (Answer: Because …)"],["How","the way, or how you feel","How do you get to work? How are you?"],["How much","price, or things you cannot count","How much is this?"],["How many","things you can count","How many kids do you have?"],["Which","choosing one","Which bus goes to the city?"]]},
+    {h:"Very useful questions"},
+    {ex:["How much is this?","Where is the toilet, please?","Can you say that again, please?","Can you speak slowly, please?","What does “arvo” mean?","How do you spell that?"]},
+    {bad:[["Where you live?","Where do you live?"],["What you want?","What do you want?"],["How much this?","How much is this?"]]},
+    {check:[["Make a question: you / where / work / do","Where do you work?"],["Which word? ___ is it? It's $5.","How much"]]}
+  ]}
+]},
+
+{ id:"prep", title:"5. Place and time words", pages:[
+  { id:"prep-place", title:"in, on, at for places", sum:"Where things are.", blocks:[
+    {exp:"These small words tell us **where** something is."},
+    {svg:"place"},
+    {table:[["Word","Meaning","Examples"],["in","inside something","in the box, in the car, in the kitchen, in Australia"],["on","on top, touching a surface","on the table, on the wall, on the bus, on the train"],["at","a point, or a place where you do something","at Coles, at work, at home, at the bus stop"],["under","below","under the bed"],["next to","beside","The bank is next to Coles."],["between","in the middle of two things","between the bank and the café"],["in front of / behind","before / at the back of","in front of the school, behind the house"]]},
+    {ex:["{s|The keys} {v|are} {o|on the table}.","{s|I} {v|am} {o|at work}.","{s|She} {v|lives} {o|in Adelaide}.","{s|The cat} {v|is} {o|under the bed}."]},
+    {tip:"Say **in** a car or taxi, but **on** a bus, a train or a plane."},
+    {bad:[["I am in Coles now.","I am at Coles now. (Both are heard. “At” is more common.)"],["The book is in the table.","The book is on the table."],["I am on home.","I am at home."]]},
+    {check:[["My phone is ___ my bag.","in"],["We are ___ the train.","on"],["She is ___ work.","at"]]}
+  ]},
+  { id:"prep-time", title:"in, on, at for time", sum:"When things happen.", blocks:[
+    {exp:"The same three words also tell us **when**. Think big to small: **in** is for long times, **on** is for days, **at** is for an exact time."},
+    {table:[["Word","Use for","Examples"],["at","a clock time, short moments","at 3 o'clock, at 7:30, at night, at lunchtime"],["on","days and dates","on Monday, on 25 December, on my birthday, on the weekend"],["in","months, years, seasons, parts of the day","in June, in 2025, in summer, in the morning, in the evening"]]},
+    {exp:"Use **no** small word before today, tomorrow, yesterday, and before this, next, last and every."},
+    {ex:["I work tomorrow.","See you next week.","We went there last year."]},
+    {h:"More time words"},
+    {ex:["I worked there **for** two years. // how long","The shop is open **from** 9 **to** 5. // start and end","Wait **until** 6. // up to that time","Call me **after** work.","Wash your hands **before** dinner."]},
+    {tip:"Australians say **on the weekend**. You may hear “at the weekend” from British people. Both are correct."},
+    {bad:[["in Monday","on Monday"],["at the morning","in the morning"],["on next week","next week"],["in 3 pm","at 3 pm"]]},
+    {check:[["My birthday is ___ July.","in"],["The doctor is ___ Tuesday ___ 10 am.","on, at"],["I'll see you ___ tomorrow.","(nothing) I'll see you tomorrow."]]}
+  ]}
+]},
+
+{ id:"join", title:"6. Joining ideas", pages:[
+  { id:"and-but-or-so", title:"and, but, or, so", sum:"Join two short sentences into one.", blocks:[
+    {exp:"**Joining words** connect two ideas. They help you make longer sentences."},
+    {table:[["Word","Job","Example"],["and","adds more","I bought bread **and** milk."],["but","shows something different or surprising","I like coffee, **but** I don't like tea."],["or","gives a choice","Do you want tea **or** coffee?"],["so","shows the result","I was tired, **so** I went to bed."]]},
+    {pat:"sentence 1 + , + joining word + sentence 2", ex:["{s|It} {v|was} hot, **so** {s|we} {v|went} {o|to the beach}.","{s|I} {v|called} {o|her}, **but** {s|she} {x|didn't} {v|answer}."]},
+    {tip:"Put a comma before **but** and **so** when they join two full sentences."},
+    {bad:[["I like coffee but tea not.","I like coffee, but I don't like tea."],["I tired so sleep.","I was tired, so I slept."]]},
+    {check:[["Choose: It was raining, ___ I took an umbrella. (but / so)","so"],["Choose: I want to go, ___ I am busy. (but / so)","but"]]}
+  ]},
+  { id:"because", title:"because: giving reasons", sum:"Answering the question “Why?”", blocks:[
+    {exp:"**Because** gives the reason. It answers the question **Why?**"},
+    {ex:["Why are you late? **Because** the bus was late.","I'm happy **because** it's Friday.","She stayed home **because** she was sick."]},
+    {exp:"**So** and **because** are partners. Because gives the reason. So gives the result. You can say the same idea both ways."},
+    {table:[["With so","With because"],["It rained, **so** we stayed home.","We stayed home **because** it rained."],["I was hungry, **so** I ate.","I ate **because** I was hungry."]]},
+    {tip:"After because, use a full sentence with a subject and a verb: because **it rained**, not because rain."},
+    {bad:[["Because rain, I stay home.","Because it rained, I stayed home."],["I am late because bus.","I am late because the bus was late."]]},
+    {check:[["Change to because: I was sick, so I didn't go.","I didn't go because I was sick."]]}
+  ]},
+  { id:"although-but", title:"although or but?", sum:"Two ways to show a surprise.", blocks:[
+    {exp:"**Although** and **but** both show that the second idea is a surprise, or different from what you expect."},
+    {exp:"The meaning is the same. The **place** in the sentence is different. **But** goes in the middle, between the two ideas. **Although** goes in front of the idea that makes the surprise."},
+    {pat:"idea A + , + but + idea B", ex:["It was raining, **but** we went to the beach."]},
+    {pat:"Although + idea A + , + idea B", ex:["**Although** it was raining, we went to the beach.","We went to the beach, **although** it was raining. // although can also go in the middle, before idea A"]},
+    {exp:"Never use although and but together in the same sentence. Choose one."},
+    {bad:[["Although it was cold, but I went swimming.","Although it was cold, I went swimming."],["Although it was cold, but I went swimming.","It was cold, but I went swimming."]]},
+    {h:"Real-life examples"},
+    {table:[["Place","With but","With although"],["At work","I was tired, **but** I finished my shift.","**Although** I was tired, I finished my shift."],["Shopping","The shoes were expensive, **but** I bought them.","**Although** the shoes were expensive, I bought them."],["Weather","It's sunny, **but** it's cold.","**Although** it's sunny, it's cold."],["Learning","English is hard, **but** I practise every day.","**Although** English is hard, I practise every day."],["Food","I was full, **but** I ate dessert.","**Although** I was full, I ate dessert."]]},
+    {tip:"**But** is more common when we speak. **Although** sounds a little more formal, and is good in writing. **Even though** means the same as although, but it is stronger."},
+    {check:[["___ it was late, we went out. (Although / But)","Although"],["It was late, ___ we went out. (although / but)","but"],["Fix it: Although I was sick, but I went to work.","Although I was sick, I went to work. / I was sick, but I went to work."]]}
+  ]}
+]},
+
+{ id:"make", title:"7. Make your own sentences", pages:[
+  { id:"builder", title:"Sentence builder", sum:"Pick the parts. See the sentence.", blocks:[
+    {exp:"Choose a person, an action and a time. The builder makes the sentence for you, and tells you the rule."},
+    {builder:true},
+    {tip:"Say each sentence out loud. Then change **one** thing and say the new sentence."}
+  ]},
+  { id:"patterns", title:"Pattern bank", sum:"Ready-made sentence shapes for everyday life.", blocks:[
+    {exp:"Learn these shapes. Put your own words in the gap. Each one works in many places."},
+    {pat:"I want to + verb …", ex:["I want to learn English.","I want to go home."]},
+    {pat:"I need to / I have to + verb …", ex:["I need to buy some bread.","I have to work on Saturday."]},
+    {pat:"Can I have + thing, please?", ex:["Can I have a bag, please?","Can I have a flat white, please?"]},
+    {pat:"Can you + verb, please?", ex:["Can you help me, please?","Can you say that again, please?"]},
+    {pat:"Do you have + thing?", ex:["Do you have this in a small size?","Do you have any eggs?"]},
+    {pat:"I'm looking for + thing / place", ex:["I'm looking for the milk.","I'm looking for platform 2."]},
+    {pat:"Where is / Where are + thing?", ex:["Where is the bathroom?","Where are the trolleys?"]},
+    {pat:"How much is / How much are + thing?", ex:["How much is this?","How much are the mangoes?"]},
+    {pat:"I'm going to + verb + time", ex:["I'm going to cook tonight.","I'm going to call you later."]},
+    {pat:"I like + thing / verb-ing", ex:["I like Thai food.","I like walking on the beach."]},
+    {pat:"I feel + describing word", ex:["I feel sick.","I feel tired today."]},
+    {pat:"It's too + describing word + to + verb", ex:["It's too hot to walk.","It's too late to call."]},
+    {pat:"There is / There are + thing + place", ex:["There is a problem with my phone.","There are no eggs at home."]}
+  ]},
+  { id:"everyday", title:"Everyday Australia", sum:"Short talks you will hear, and local words.", blocks:[
+    {exp:"These short talks use the grammar from these notes. Read your part out loud."},
+    {h:"At the checkout"},
+    {dlg:[["Staff","Hi, how are you going?"],["You","Good, thanks. How are you?"],["Staff","Good. Do you need a bag?"],["You","No thanks, I've got one."],["Staff","That's $23.50. Card or cash?"],["You","Card, please."]]},
+    {exp:"“How are you going?” means “How are you?”. You can answer “Good, thanks”."},
+    {h:"At the café"},
+    {dlg:[["Staff","What can I get for you?"],["You","Can I have a flat white, please?"],["Staff","Small or large?"],["You","Small, please."],["Staff","Have here or take away?"],["You","Take away, please."]]},
+    {h:"At the doctor"},
+    {dlg:[["Doctor","What's the problem today?"],["You","I've got a sore throat."],["Doctor","When did it start?"],["You","It started two days ago."],["Doctor","Do you have a fever?"],["You","No, I don't."]]},
+    {h:"Aussie words you will hear"},
+    {table:[["Word","Meaning"],["arvo","afternoon"],["brekkie","breakfast"],["heaps","a lot, very"],["no worries","it's OK, no problem"],["ta","thanks"],["servo","petrol station"],["thongs","flip-flop shoes"],["reckon","think (I reckon it will rain.)"]]},
+    {note:"Guess: I don't know her city, so transport and shop names are general. Tell me the city and her job or daily places, and I can make these talks match her real life."}
+  ]}
+]},
+
+{ id:"review", title:"8. Review", pages:[
+  { id:"mistakes", title:"All common mistakes", sum:"Every mistake from every lesson, in one place.", auto:"mistakes" }
+]},
+
+{ id:"editor", title:"For the translator", editor:true, pages:[
+  { id:"translations", title:"Translation list", sum:"Every explanation with its ID, ready to translate into Lao.", auto:"translations" }
+]}
+];
+
+/* =====================================================================
+   MINI STORIES  (one per lesson, shown before "Check yourself")
+   Each panel: [ "scene", "caption" ]   add Lao as a 3rd item later.
+   Scene = place | then parts, split by |
+     p:who:x:face:hold     who = noy sam lisa kham mum staff dr
+                           face = happy sad tired wow ok   hold = cup bag phone umbrella box flowers book money
+     say:x:text  think:x:text   speech or thought bubble above x
+     o:thing:x:y:extra     sun moon cloud rain clock cal bus tree table bed shelf cat dog ball keys tv box money sign door plate car flowers stove heart fridge
+     tag:text              small time label in the corner
+   Places: home kitchen night shop cafe work street beach doctor
+   ===================================================================== */
+const STORIES = {
+"word-order": {title:"Noy's Saturday", panels:[
+  ["home|tag:Saturday|o:clock:175:30:8:30|p:noy:90:happy|think:90:Coffee!", "{s|Noy} {v|wants} {o|a coffee}."],
+  ["cafe|p:staff:150:happy|p:noy:70:happy:cup|say:70:Thank you!", "{s|She} {v|buys} {o|a flat white} {t|at 9}."],
+  ["street|o:bus:105:80|p:noy:55:happy:bag|o:sign:190:96:Beach", "{s|She} {v|takes} {o|the bus} {o|to the beach}."],
+  ["beach|o:sun:180:28|p:noy:90:happy|say:90:I love the beach!", "{s|Noy} {v|likes} {o|the beach}. {s|It} {v|is} hot!"]]},
+"pronouns": {title:"Noy and Sam", panels:[
+  ["street|p:noy:100:happy:bag|say:100:I'm Noy!", "This is Noy. **She** is from Laos. **Her** bag is yellow."],
+  ["street|p:sam:100:happy:phone", "This is Sam. **He** is Noy's friend. **His** phone is new."],
+  ["home|o:box:110:120|p:noy:60:sad|p:sam:160:happy|say:60:Can you help me?|say:160:Yes!", "Noy has a big box. **She** asks Sam: “Can you help **me**?” **He** helps **her**."],
+  ["home|p:noy:60:happy|p:sam:160:happy|o:box:110:120|say:110:We did it!", "**They** move the box. **It** is heavy. “**We** did it!”"]]},
+"plurals": {title:"The shopping list", panels:[
+  ["kitchen|p:noy:70:ok|think:70:apples, milk, rice", "Noy needs **two apples**, **some milk** and **some rice**."],
+  ["shop|o:shelf:20:58|p:staff:120:happy|p:sam:180:ok", "At the shop there are **a lot of people** and **many boxes**."],
+  ["shop|o:shelf:20:58|p:noy:140:happy:bag", "She buys **two bags of rice** and **three apples**."],
+  ["shop|p:staff:60:happy|p:noy:150:wow|o:money:105:110:12|say:60:That's $12.", "“How **much money** is it?” “$12.” That is not **much**!"]]},
+"articles": {title:"A dog at the beach", panels:[
+  ["beach|o:sun:30:28|p:noy:70:happy|o:dog:160:122", "Noy goes to **the beach**. She sees **a dog**."],
+  ["beach|o:dog:90:122|o:ball:125:124", "**The dog** has **a ball**. It is **an old** ball."],
+  ["beach|p:noy:70:wow|o:dog:140:122|o:ball:100:128|say:70:Thank you!", "**The dog** gives **the ball** to Noy."],
+  ["night|o:moon:175:28|p:noy:90:happy", "In the evening, Noy goes **home**. It was **a** great day."]]},
+"adjectives": {title:"A new phone", panels:[
+  ["home|p:noy:100:sad:phone|think:100:So slow!", "Noy's phone is **old** and **slow**. She wants **a new** phone."],
+  ["shop|o:sign:165:70:$900|p:noy:70:wow|say:70:Too expensive!", "This phone is **big** and **fast**, but it is **too expensive**."],
+  ["shop|o:sign:165:70:$200|p:noy:70:happy", "That phone is **small** and **cheap**. It is **very good**."],
+  ["home|p:noy:100:happy:phone|o:heart:150:40", "Noy is **happy**. Her **new** phone is **great**."]]},
+"be": {title:"The first day", panels:[
+  ["cafe|tag:Monday|p:noy:100:wow", "Noy **is** at work. It **is** her first day. She **is** nervous."],
+  ["cafe|p:lisa:150:happy|p:noy:60:ok|say:150:I'm Lisa. Welcome!", "“I**'m** Lisa. I**'m** the boss.” Lisa **is** friendly."],
+  ["cafe|p:staff:60:happy|p:sam:160:happy|p:noy:110:happy:cup", "The customers **are** nice. Noy **is** very busy."],
+  ["night|o:moon:30:28|p:noy:110:tired", "At home, Noy **is** tired. Yesterday she **was** nervous. Today she **is** happy."]]},
+"have": {title:"Kham has a headache", panels:[
+  ["home|p:noy:60:happy|p:kham:150:happy|o:cat:105:128", "Noy **has** a brother, Kham. They **have** a cat."],
+  ["home|p:kham:100:sad|say:100:My head hurts!", "Kham **has** a headache. He **has to** see a doctor."],
+  ["street|o:sign:60:90:Doctor|p:sam:120:ok|p:staff:185:ok", "**There is** a doctor near the house. **There are** many people there."],
+  ["doctor|p:dr:60:happy|p:kham:150:happy|say:150:I feel better!", "The doctor **has** some medicine for Kham. Now he**'s got** a big smile."]]},
+"do": {title:"Coffee or tea?", panels:[
+  ["cafe|p:noy:60:happy:cup|p:sam:160:ok|say:160:Do you like coffee?|say:60:Yes, I do!", "“**Do** you like coffee?” “Yes, I **do**.”"],
+  ["cafe|p:sam:110:sad|think:110:No coffee!", "**Does** Sam like coffee? No, he **doesn't**. He likes tea."],
+  ["cafe|p:noy:60:ok|p:sam:160:tired|say:60:Did you sleep well?|say:160:No, I didn't.", "“**Did** you sleep well?” “No, I **didn't**.”"],
+  ["cafe|p:noy:60:happy|p:sam:160:happy:cup|say:60:Do you want tea?|say:160:Yes, please!", "“**Do** you want a tea?” “Yes, please!” Sam **doesn't** feel tired now."]]},
+"time-map": {title:"Noy's week", panels:[
+  ["cafe|tag:Yesterday|p:noy:100:tired:cup", "**Yesterday** Noy **worked** at the café."],
+  ["kitchen|tag:Now|p:noy:70:happy", "**Now** she **is cooking** dinner."],
+  ["beach|tag:Tomorrow|o:sun:180:28|p:noy:90:happy|think:90:Beach!", "**Tomorrow** she **will go** to the beach."],
+  ["home|tag:Every day|o:clock:170:30:7:00|p:noy:90:happy:cup", "**Every day** she **drinks** coffee at 7."]]},
+"present-simple": {title:"Noy's day", panels:[
+  ["home|o:clock:170:30:6:30|p:noy:90:tired:cup", "Noy **gets** up at 6:30. She **drinks** a coffee."],
+  ["street|o:clock:190:24:7:15|o:bus:95:80|p:noy:45:ok:book", "She **catches** the bus at 7:15. She **usually reads** on the bus."],
+  ["cafe|p:noy:150:happy:cup|p:sam:60:happy", "She **works** at a café. She **makes** coffee, but she **never drinks** it at work!"],
+  ["night|o:moon:30:28|o:tv:160:95|p:noy:80:tired", "At night she **watches** TV. She **goes** to bed at 10."]]},
+"present-continuous": {title:"Right now", panels:[
+  ["home|tag:Now|p:noy:90:happy:phone|say:90:What are you doing?", "Noy **is talking** to Sam on the phone."],
+  ["kitchen|tag:Now|p:sam:70:happy:phone|say:70:I'm cooking!", "Sam **is cooking** dinner."],
+  ["home|tag:Now|o:tv:165:95|p:kham:80:happy|o:cat:130:130", "Kham **is watching** TV. The cat **is sleeping**."],
+  ["street|tag:Now|o:rain:0:0|p:noy:100:sad:umbrella", "Outside, **it is raining**. Noy **isn't going** out tonight!"]]},
+"past-simple": {title:"Last Sunday", panels:[
+  ["beach|tag:Last Sunday|o:sun:180:28|p:noy:60:happy|p:lisa:120:happy", "Last Sunday Noy **went** to the beach with Lisa."],
+  ["beach|p:noy:60:happy|p:lisa:150:happy|o:plate:105:110", "They **ate** fish and chips. They **drank** cold water."],
+  ["beach|o:rain:0:0|p:noy:60:wow|p:lisa:150:wow", "Then it **started** to rain. They **didn't have** an umbrella!"],
+  ["home|p:noy:60:happy|p:lisa:150:happy|say:105:Ha ha!", "They **were** wet, but they **laughed**. It **was** a fun day."]]},
+"future": {title:"Next weekend", panels:[
+  ["home|p:noy:90:happy|think:90:Visit Mum!|o:cal:175:40:Sat", "Next Saturday, Noy **is going to visit** her mum."],
+  ["home|p:mum:60:happy:phone|p:noy:160:happy:phone|say:60:Will you come for lunch?|say:160:Yes, I will!", "“**Will** you come for lunch?” “Yes, I **will**!”"],
+  ["street|o:cloud:60:30|o:cloud:150:26|p:noy:100:wow", "Look at the clouds! **It's going to rain**."],
+  ["shop|p:noy:70:happy:flowers|p:staff:160:happy", "Noy **wants to buy** flowers. She **will buy** them tomorrow."]]},
+"negatives": {title:"A bad morning", panels:[
+  ["home|o:clock:170:30:5:00|p:noy:90:tired", "Noy **didn't sleep** well. She **isn't** happy."],
+  ["kitchen|o:fridge:40:58|p:noy:120:sad|say:120:No milk!", "There **isn't** any milk. She **can't have** a coffee."],
+  ["street|o:bus:150:80|p:noy:50:sad|say:50:Wait!", "The bus **didn't wait** for her. Noy **doesn't like** Mondays!"],
+  ["cafe|p:sam:60:happy:cup|p:noy:160:happy", "Sam gives her a coffee. Now she **isn't** sad."]]},
+"yes-no": {title:"At the shop", panels:[
+  ["shop|p:noy:60:ok|p:staff:160:happy|say:60:Do you have eggs?|say:160:Yes, we do.", "“**Do** you have eggs?” “Yes, we **do**.”"],
+  ["shop|p:noy:60:ok|p:staff:160:happy|say:60:Are they fresh?|say:160:Yes, they are.", "“**Are** they fresh?” “Yes, they **are**.”"],
+  ["shop|p:noy:60:happy:bag|p:staff:160:ok|say:160:Do you need a bag?|say:60:No, I don't.", "“**Do** you need a bag?” “No, I **don't**. I've got one.”"],
+  ["shop|p:noy:60:ok|p:staff:160:happy|say:60:Can I pay by card?|say:160:Yes, you can.", "“**Can** I pay by card?” “Yes, you **can**.”"]]},
+"wh-questions": {title:"Finding the bank", panels:[
+  ["street|p:noy:60:ok|p:sam:160:happy|say:60:Where is the bank?|say:160:Next to the shop.", "“**Where** is the bank?” “It's next to the shop.”"],
+  ["street|p:noy:60:ok|p:sam:160:happy|say:60:How do I get there?|say:160:Take bus 5.", "“**How** do I get there?” “Take bus number 5.”"],
+  ["street|o:clock:190:24:2:15|p:noy:50:ok|p:sam:130:happy|say:50:When does it come?|say:130:At 2:15.", "“**When** does the bus come?” “At 2:15.”"],
+  ["street|o:sign:150:80:Bank|p:noy:60:happy|say:60:What time does it close?", "“**What time** does the bank close?” “At 4 pm.” Noy is just in time!"]]},
+"prep-place": {title:"Where are my keys?", panels:[
+  ["home|p:noy:70:sad:bag|think:70:My keys?", "Noy can't find her keys. Are they **in** her bag? No."],
+  ["home|o:table:150:100|p:noy:60:ok", "Are they **on** the table? No."],
+  ["home|o:bed:140:110|p:noy:50:sad", "Are they **under** the bed? No!"],
+  ["home|o:door:170:80|o:cat:110:128|o:keys:132:132|p:noy:50:wow|say:50:There they are!", "They are **next to** the cat, **in front of** the door!"]]},
+"prep-time": {title:"The new job", panels:[
+  ["home|o:cal:110:60:June|p:noy:50:happy", "**In** June, Noy starts a new job."],
+  ["home|o:cal:110:60:Mon|p:noy:50:ok", "She works **on** Monday, Wednesday and Friday."],
+  ["work|o:clock:170:30:9:00|p:noy:80:happy", "She starts **at** 9 o'clock **in** the morning."],
+  ["beach|tag:Weekend|o:sun:30:28|p:noy:110:happy", "She is free **on** the weekend. She doesn't work **at** night."]]},
+"and-but-or-so": {title:"Dinner time", panels:[
+  ["kitchen|p:noy:70:sad|think:70:I'm hungry!", "Noy is hungry, **so** she cooks dinner."],
+  ["kitchen|p:noy:60:ok|p:sam:170:happy|say:60:Rice or noodles?|say:170:Rice, please!", "“Rice **or** noodles?” “Rice, please!”"],
+  ["home|o:table:110:105|o:plate:95:100|o:plate:125:100|p:noy:50:happy", "She makes rice **and** chicken."],
+  ["home|o:table:110:105|p:sam:160:wow|say:160:So hot!", "Sam likes the chicken, **but** it is very hot!"]]},
+"because": {title:"Why?", panels:[
+  ["cafe|p:lisa:60:ok|p:noy:160:sad|say:60:Why are you late?|say:160:The bus was late.", "“**Why** are you late?” “**Because** the bus was late.”"],
+  ["cafe|tag:Friday|p:noy:100:happy", "Noy is happy **because** it's Friday."],
+  ["home|p:kham:90:sad|o:bed:160:115", "Kham stayed home **because** he was sick."],
+  ["home|o:tv:160:95|p:noy:60:happy|p:kham:110:happy", "It rained, **so** they stayed inside. They stayed inside **because** it rained."]]},
+"although-but": {title:"A cloudy beach day", panels:[
+  ["beach|o:cloud:60:30|o:cloud:160:24|p:noy:70:happy|p:lisa:140:happy", "It was cloudy, **but** Noy and Lisa went to the beach."],
+  ["beach|p:noy:90:wow|say:90:So cold!", "**Although** the water was cold, they swam."],
+  ["beach|o:rain:0:0|p:noy:70:happy:umbrella|p:lisa:150:happy", "It started to rain, **but** they stayed."],
+  ["night|o:moon:180:28|p:noy:70:happy|p:lisa:130:happy|o:heart:100:30", "**Although** the weather was bad, it was a great day."]]},
+"builder": {title:"Noy and Coles", panels:[
+  ["shop|tag:Every day|p:noy:110:ok:bag", "Noy **goes** to Coles every day."],
+  ["street|tag:Now|p:noy:110:happy", "Noy **is going** to Coles now."],
+  ["shop|tag:Yesterday|p:noy:110:tired:bag", "Noy **went** to Coles yesterday."],
+  ["home|tag:Tomorrow|p:noy:100:happy|think:100:Coles!", "Noy **will go** to Coles tomorrow."]]},
+"patterns": {title:"New shoes", panels:[
+  ["shop|p:noy:60:ok|p:staff:160:happy|say:60:I'm looking for shoes.", "“**I'm looking for** shoes.”"],
+  ["shop|p:noy:60:ok|p:staff:160:happy|say:60:Do you have a small size?|say:160:Yes, we do.", "“**Do you have** these in a small size?” “Yes, we do.”"],
+  ["shop|p:noy:60:ok|p:staff:160:happy|o:money:110:112:40|say:60:How much are they?|say:160:$40.", "“**How much are** they?” “$40.”"],
+  ["shop|p:noy:60:happy:bag|p:staff:160:happy|say:60:Can I have a bag, please?", "“**Can I have** a bag, please?” “Sure!”"]]},
+"everyday": {title:"Arvo plans", panels:[
+  ["cafe|p:staff:60:happy|p:noy:160:happy|say:60:How are you going?|say:160:Good, thanks!", "“How are you **going**?” “Good, thanks!”"],
+  ["cafe|p:staff:60:happy|p:noy:160:happy:cup|say:60:Here or take away?|say:160:Take away, ta.", "“Have here or take away?” “Take away, **ta**.”"],
+  ["street|p:lisa:60:happy:phone|p:noy:160:happy:phone|say:60:Beach this arvo?|say:160:No worries!", "Lisa calls. “Beach this **arvo**?” “**No worries**!”"],
+  ["beach|o:sun:180:28|p:noy:60:happy|p:lisa:120:happy|p:sam:175:happy", "There were **heaps** of people at the beach!"]]}
+};
+
+/* ---------- scene drawing ---------- */
+const PEOPLE = {
+  noy:{top:"#b5533a", skin:"#c58a60", hair:"#2a1b12", long:true},
+  lisa:{top:"#7b5a96", skin:"#f0c9a5", hair:"#7a4a22", long:true},
+  mum:{top:"#a8843a", skin:"#c98e64", hair:"#8f8f8f", bun:true},
+  sam:{top:"#3f6a96", skin:"#e0b48f", hair:"#4a2f1c"},
+  kham:{top:"#5a8a4a", skin:"#c98e64", hair:"#24170f"},
+  staff:{top:"#2f5a4c", skin:"#8d5a3b", hair:"#1d130c", apron:true},
+  dr:{top:"#f3ecdc", skin:"#e0b48f", hair:"#5a5a5a", coat:true}
+};
+function person(who, x, face="happy", hold=""){
+  const c = PEOPLE[who] || PEOPLE.noy, X = +x;
+  let s = "";
+  if (c.long) s += `<rect x="${X-14}" y="52" width="28" height="30" rx="10" fill="${c.hair}"/>`;
+  s += `<rect x="${X-8}" y="112" width="6" height="26" rx="2" fill="#3d4150"/><rect x="${X+2}" y="112" width="6" height="26" rx="2" fill="#3d4150"/>`;
+  s += `<rect x="${X-13}" y="78" width="26" height="38" rx="9" fill="${c.top}"${c.coat?' stroke="#9aa5a5" stroke-width="1"':""}/>`;
+  if (c.apron) s += `<rect x="${X-9}" y="92" width="18" height="22" rx="3" fill="#f2f2ea" opacity=".9"/>`;
+  const armR = hold === "phone" ? `${X+11},66` : `${X+18},104`;
+  s += `<line x1="${X-11}" y1="84" x2="${X-17}" y2="108" stroke="${c.top}" stroke-width="6" stroke-linecap="round"/>`;
+  s += `<polyline points="${X+11},84 ${armR}" fill="none" stroke="${c.top}" stroke-width="6" stroke-linecap="round"/>`;
+  s += `<circle cx="${X}" cy="61" r="14" fill="${c.hair}"/>`;
+  if (c.bun) s += `<circle cx="${X}" cy="46" r="6" fill="${c.hair}"/>`;
+  s += `<circle cx="${X}" cy="65" r="12.5" fill="${c.skin}"/>`;
+  s += `<path d="M${X-12.5} 62 Q${X} 50 ${X+12.5} 62 L${X+12} 56 Q${X} 44 ${X-12} 56 Z" fill="${c.hair}"/>`;
+  const k = `stroke="#1d1d1d" stroke-width="1.6" fill="none" stroke-linecap="round"`;
+  if (face === "tired") s += `<line x1="${X-6}" y1="65" x2="${X-3}" y2="65" ${k}/><line x1="${X+3}" y1="65" x2="${X+6}" y2="65" ${k}/>`;
+  else s += `<circle cx="${X-4.5}" cy="64.5" r="1.7" fill="#1d1d1d"/><circle cx="${X+4.5}" cy="64.5" r="1.7" fill="#1d1d1d"/>`;
+  if (face === "happy") s += `<path d="M${X-4.5} 70 Q${X} 74.5 ${X+4.5} 70" ${k}/>`;
+  else if (face === "sad") s += `<path d="M${X-4} 73 Q${X} 69 ${X+4} 73" ${k}/>`;
+  else if (face === "wow") s += `<ellipse cx="${X}" cy="71.5" rx="2.2" ry="2.8" fill="#1d1d1d"/>`;
+  else s += `<line x1="${X-3.5}" y1="71.5" x2="${X+3.5}" y2="71.5" ${k}/>`;
+  const H = {
+    cup:`<rect x="${X+15}" y="96" width="9" height="11" rx="2" fill="#ffffff" stroke="#8a8a8a"/><path d="M${X+24} 99 q4 2 0 5" stroke="#8a8a8a" fill="none"/>`,
+    bag:`<path d="M${X+14} 102 q6 -9 12 0" stroke="#8a6a10" stroke-width="1.6" fill="none"/><rect x="${X+12}" y="101" width="16" height="17" rx="2" fill="#d4a040"/>`,
+    phone:`<rect x="${X+9}" y="58" width="6" height="12" rx="1.5" fill="#222"/>`,
+    umbrella:`<line x1="${X+18}" y1="104" x2="${X+18}" y2="36" stroke="#555" stroke-width="2"/><path d="M${X-10} 38 Q${X+18} 6 ${X+46} 38 Z" fill="#b5533a"/>`,
+    box:`<rect x="${X-16}" y="90" width="32" height="24" fill="#c08a4e" stroke="#8a5f30"/>`,
+    flowers:`<line x1="${X+19}" y1="104" x2="${X+19}" y2="88" stroke="#3d8a3d" stroke-width="2"/><circle cx="${X+15}" cy="86" r="4" fill="#e85a8a"/><circle cx="${X+23}" cy="85" r="4" fill="#f2c94c"/><circle cx="${X+19}" cy="80" r="4" fill="#8a5ad0"/>`,
+    book:`<rect x="${X+12}" y="94" width="14" height="11" rx="1" fill="#3b74c4" stroke="#24508a"/>`,
+    money:`<rect x="${X+12}" y="98" width="16" height="9" rx="1" fill="#5f8a4a"/>`
+  };
+  return `<g>${s}${H[hold]||""}</g>`;
+}
+function wrapText(t, n=17){
+  const words = t.split(" "), lines = [];
+  let cur = "";
+  words.forEach(w => { if ((cur + " " + w).trim().length > n && cur){ lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function bubble(x, text, think){
+  const lines = wrapText(text), w = Math.max(...lines.map(l => l.length)) * 5.6 + 14, h = lines.length * 12 + 8;
+  const X = Math.min(Math.max(+x - w/2, 3), 217 - w), Y = 44 - h;
+  let s = `<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="${think?h/2:6}" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/>`;
+  s += think ? `<circle cx="${+x+4}" cy="${Y+h+4}" r="2.5" fill="var(--surface)" stroke="var(--muted)"/><circle cx="${+x+1}" cy="${Y+h+9}" r="1.6" fill="var(--surface)" stroke="var(--muted)"/>`
+             : `<path d="M${+x-4} ${Y+h-0.5} L${+x} ${Y+h+7} L${+x+4} ${Y+h-0.5}" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/><line x1="${+x-3.3}" y1="${Y+h-0.6}" x2="${+x+3.3}" y2="${Y+h-0.6}" stroke="var(--surface)" stroke-width="1.6"/>`;
+  s += lines.map((l,i) => `<text x="${X + w/2}" y="${Y + 14 + i*12}" text-anchor="middle" font-size="10" ${think?'font-style="italic"':""} fill="var(--ink)">${esc(l)}</text>`).join("");
+  return s;
+}
+const PROPS = {
+  sun:(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#f2c94c"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${x+Math.cos(r)*14}" y1="${y+Math.sin(r)*14}" x2="${x+Math.cos(r)*19}" y2="${y+Math.sin(r)*19}" stroke="#f2c94c" stroke-width="2" stroke-linecap="round"/>`;}).join("")}`,
+  moon:(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#f3e3a0"/><circle cx="${x+5}" cy="${y-3}" r="8.5" fill="var(--sc-night)"/>`,
+  cloud:(x,y)=>`<g fill="var(--sc-cloud)"><circle cx="${x-12}" cy="${y+4}" r="9"/><circle cx="${x}" cy="${y}" r="12"/><circle cx="${x+13}" cy="${y+4}" r="9"/><rect x="${x-20}" y="${y+4}" width="40" height="9" rx="4"/></g>`,
+  rain:()=>Array.from({length:22},(_,i)=>{const x=8+(i*37)%210, y=6+((i*23)%100);return `<line x1="${x}" y1="${y}" x2="${x-3}" y2="${y+9}" stroke="#4a90c8" stroke-width="1.6" stroke-linecap="round"/>`;}).join(""),
+  clock:(x,y,a)=>`<rect x="${x-22}" y="${y-10}" width="44" height="20" rx="4" fill="#26302c"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="600" fill="#7fe0a0" style="font-family:var(--f-mono)">${esc(a)}</text>`,
+  cal:(x,y,a)=>`<rect x="${x-24}" y="${y-20}" width="48" height="42" rx="3" fill="#ffffff" stroke="#9aa"/><rect x="${x-24}" y="${y-20}" width="48" height="11" rx="3" fill="#b5533a"/><text x="${x}" y="${y+12}" text-anchor="middle" font-size="12" font-weight="700" fill="#222">${esc(a)}</text>`,
+  bus:(x,y)=>`<rect x="${x-48}" y="${y-22}" width="96" height="44" rx="7" fill="#d4a040"/>${[0,1,2,3].map(i=>`<rect x="${x-42+i*22}" y="${y-16}" width="17" height="14" rx="2" fill="var(--sc-win)"/>`).join("")}<circle cx="${x-28}" cy="${y+22}" r="7" fill="#222"/><circle cx="${x+28}" cy="${y+22}" r="7" fill="#222"/>`,
+  tree:(x,y)=>`<rect x="${x-3}" y="${y}" width="6" height="34" fill="#7a5233"/><circle cx="${x}" cy="${y-6}" r="17" fill="#5f8a4a"/>`,
+  table:(x,y)=>`<rect x="${x-30}" y="${y}" width="60" height="6" rx="2" fill="#9a6b43"/><rect x="${x-26}" y="${y+6}" width="4" height="32" fill="#7a5233"/><rect x="${x+22}" y="${y+6}" width="4" height="32" fill="#7a5233"/>`,
+  bed:(x,y)=>`<rect x="${x-42}" y="${y}" width="84" height="16" rx="3" fill="#9fb7d8"/><rect x="${x+20}" y="${y-6}" width="20" height="8" rx="3" fill="#ffffff"/><rect x="${x-42}" y="${y+16}" width="5" height="12" fill="#7a5233"/><rect x="${x+37}" y="${y+16}" width="5" height="12" fill="#7a5233"/>`,
+  shelf:(x,y)=>`<rect x="${x}" y="${y}" width="72" height="62" fill="#c9a77a"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${x+4+c*17}" y="${y+4+r*20}" width="13" height="15" rx="1" fill="${["#b5533a","#3b74c4","#d4a040","#5f8a4a"][(r+c)%4]}"/>`).join("")).join("")}`,
+  cat:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="#e09a4a"/><circle cx="${x+13}" cy="${y-7}" r="7" fill="#e09a4a"/><path d="M${x+8} ${y-12} l2 -6 l3 5 M${x+14} ${y-13} l3 -6 l2 6" fill="#e09a4a" stroke="#e09a4a"/><path d="M${x-14} ${y} q-8 -4 -6 -12" stroke="#e09a4a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="${x+15}" cy="${y-8}" r="1.1" fill="#222"/>`,
+  dog:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="10" fill="#9a6b43"/><circle cx="${x+17}" cy="${y-10}" r="8" fill="#9a6b43"/><ellipse cx="${x+13}" cy="${y-12}" rx="3" ry="6" fill="#6b4a2c"/><rect x="${x-12}" y="${y+6}" width="4" height="10" fill="#9a6b43"/><rect x="${x+8}" y="${y+6}" width="4" height="10" fill="#9a6b43"/><circle cx="${x+20}" cy="${y-11}" r="1.2" fill="#222"/><path d="M${x-17} ${y-2} q-7 -6 -3 -12" stroke="#9a6b43" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  ball:(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#b5533a"/><path d="M${x-6} ${y} h12" stroke="#ffffff" stroke-width="1.2"/>`,
+  keys:(x,y)=>`<circle cx="${x}" cy="${y}" r="4" stroke="#c9a227" stroke-width="2" fill="none"/><path d="M${x+4} ${y} h9 m-3 0 v3 m-3 -3 v3" stroke="#c9a227" stroke-width="2" fill="none"/>`,
+  tv:(x,y)=>`<rect x="${x-26}" y="${y-18}" width="52" height="34" rx="3" fill="#222"/><rect x="${x-22}" y="${y-14}" width="44" height="26" fill="#7aa3a8"/><rect x="${x-3}" y="${y+16}" width="6" height="8" fill="#444"/><rect x="${x-12}" y="${y+24}" width="24" height="4" rx="1" fill="#444"/>`,
+  box:(x,y)=>`<rect x="${x-18}" y="${y-14}" width="36" height="28" fill="#c08a4e" stroke="#8a5f30"/><line x1="${x}" y1="${y-14}" x2="${x}" y2="${y+14}" stroke="#8a5f30"/>`,
+  money:(x,y,a)=>`<rect x="${x-18}" y="${y-9}" width="36" height="18" rx="3" fill="#5f8a4a"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">$${esc(a)}</text>`,
+  sign:(x,y,a)=>`<rect x="${x-2}" y="${y}" width="4" height="${138-y}" fill="#777"/><rect x="${x-30}" y="${y-20}" width="60" height="22" rx="3" fill="#2c6b5a"/><text x="${x}" y="${y-5}" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">${esc(a)}</text>`,
+  door:(x,y)=>`<rect x="${x-17}" y="${y}" width="34" height="${138-y}" fill="#9a6b43"/><circle cx="${x+10}" cy="${y+32}" r="2.5" fill="#f2c94c"/>`,
+  plate:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="4" fill="#ffffff" stroke="#bbb"/><ellipse cx="${x}" cy="${y-2}" rx="8" ry="3" fill="#d4a040"/>`,
+  car:(x,y)=>`<rect x="${x-34}" y="${y-8}" width="68" height="20" rx="6" fill="#3b74c4"/><path d="M${x-20} ${y-8} l8 -12 h24 l8 12 z" fill="#3b74c4"/><circle cx="${x-20}" cy="${y+13}" r="6" fill="#222"/><circle cx="${x+20}" cy="${y+13}" r="6" fill="#222"/>`,
+  heart:(x,y)=>`<path d="M${x} ${y+8} C${x-14} ${y-2} ${x-8} ${y-12} ${x} ${y-4} C${x+8} ${y-12} ${x+14} ${y-2} ${x} ${y+8} Z" fill="#e04a6a"/>`,
+  fridge:(x,y)=>`<rect x="${x-20}" y="${y}" width="40" height="${138-y}" rx="3" fill="#e9eef0" stroke="#9aa"/><line x1="${x-20}" y1="${y+28}" x2="${x+20}" y2="${y+28}" stroke="#9aa"/><rect x="${x+12}" y="${y+8}" width="3" height="12" fill="#9aa"/>`
+};
+const PLACES = {
+  home:`<rect width="220" height="118" fill="var(--sc-wall)"/><rect y="118" width="220" height="32" fill="var(--sc-floor)"/><rect x="16" y="20" width="40" height="34" rx="2" fill="var(--sc-win)" stroke="#a08a6a" stroke-width="3"/><line x1="36" y1="20" x2="36" y2="54" stroke="#a08a6a" stroke-width="2"/>`,
+  kitchen:`<rect width="220" height="118" fill="var(--sc-wall)"/><rect y="118" width="220" height="32" fill="var(--sc-floor)"/><rect x="150" y="96" width="70" height="42" fill="#b8bfc2"/><circle cx="168" cy="98" r="7" fill="#555"/><circle cx="198" cy="98" r="7" fill="#555"/><rect x="186" y="80" width="24" height="16" rx="3" fill="#b5533a"/>`,
+  night:`<rect width="220" height="150" fill="var(--sc-night)"/><rect y="118" width="220" height="32" fill="#2b2620"/>${[[20,20],[60,40],[110,15],[150,45],[200,60],[90,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#f3e3a0"/>`).join("")}`,
+  shop:`<rect width="220" height="118" fill="var(--sc-shop)"/><rect y="118" width="220" height="32" fill="var(--sc-path)"/><rect x="0" y="6" width="220" height="12" fill="#2c6b5a" opacity=".85"/>`,
+  cafe:`<rect width="220" height="118" fill="var(--sc-wall)"/><rect y="118" width="220" height="32" fill="var(--sc-floor)"/><rect x="0" y="8" width="220" height="8" fill="#9a6b43"/><rect x="186" y="58" width="30" height="40" rx="3" fill="#555"/><rect x="192" y="66" width="18" height="8" fill="#9a9a9a"/>`,
+  work:`<rect width="220" height="118" fill="var(--sc-shop)"/><rect y="118" width="220" height="32" fill="var(--sc-floor)"/><rect x="120" y="96" width="100" height="42" fill="#9a6b43"/>`,
+  street:`<rect width="220" height="150" fill="var(--sc-sky)"/><rect x="0" y="54" width="44" height="72" fill="var(--sc-bld)"/><rect x="150" y="38" width="38" height="88" fill="var(--sc-bld)"/><rect x="52" y="76" width="30" height="50" fill="var(--sc-bld)" opacity=".7"/><rect y="124" width="220" height="26" fill="var(--sc-path)"/>`,
+  beach:`<rect width="220" height="150" fill="var(--sc-sky)"/><rect y="78" width="220" height="30" fill="var(--sc-sea)"/><path d="M0 108 Q55 100 110 108 T220 108 V150 H0 Z" fill="var(--sc-sand)"/>`,
+  doctor:`<rect width="220" height="118" fill="var(--sc-shop)"/><rect y="118" width="220" height="32" fill="var(--sc-path)"/><rect x="96" y="14" width="28" height="28" rx="4" fill="#ffffff" stroke="#c33"/><rect x="107" y="18" width="6" height="20" fill="#d33"/><rect x="100" y="25" width="20" height="6" fill="#d33"/>`
+};
+function scene(spec){
+  const [place, ...parts] = spec.split("|");
+  let back = PLACES[place] || PLACES.home, mid = "", front = "", tag = "";
+  parts.forEach(part => {
+    const [k, ...r] = part.split(":");
+    if (k === "p") mid += person(r[0], r[1], r[2], r[3]);
+    else if (k === "say") front += bubble(r[0], r.slice(1).join(":"), false);
+    else if (k === "think") front += bubble(r[0], r.slice(1).join(":"), true);
+    else if (k === "o"){ const d = PROPS[r[0]] ? PROPS[r[0]](+r[1], +r[2], r.slice(3).join(":")) : ""; if (r[0] === "rain") front = d + front; else back += d; }
+    else if (k === "tag"){ const t = r.join(":"), w = t.length*6.2 + 16; tag = `<rect x="${214-w}" y="129" width="${w}" height="17" rx="8.5" fill="var(--accent)"/><text x="${214-w/2}" y="141" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent-ink)">${esc(t)}</text>`; }
+  });
+  return `<svg viewBox="0 0 220 150" aria-hidden="true">${back}${mid}${front}${tag}</svg>`;
+}
+
+/* =====================================================================
+   LAO TRANSLATIONS (draft, written by Claude: please check with a native speaker)
+   Key = the ID shown in Editing view. Edit the text here to fix a line.
+   ===================================================================== */
+const LAO = {
+"home-1":"ບົດຮຽນນີ້ສອນພື້ນຖານຂອງພາສາອັງກິດ ເທື່ອລະກ້າວນ້ອຍໆ. ເມື່ອເຈົ້າຮູ້ພື້ນຖານແລ້ວ ເຈົ້າຈະສາມາດແຕ່ງປະໂຫຍກເອງໄດ້.",
+"home-2":"ທຸກໜ້າມີ: ຄຳອະທິບາຍສັ້ນໆ, ຕົວຢ່າງ, ແບບປະໂຫຍກໃຫ້ແຕ່ງເອງ, ຂໍ້ຜິດພາດທີ່ພົບເລື້ອຍ, ເລື່ອງສັ້ນມີຮູບ ແລະ ແບບທົດສອບສັ້ນໆ.",
+"home-3":"ອ່ານມື້ລະໜຶ່ງໜ້າ. ອ່ານທຸກຕົວຢ່າງອອກສຽງດັງໆ. ແລ້ວປ່ຽນໜຶ່ງຄຳ ເພື່ອແຕ່ງປະໂຫຍກໃໝ່.",
+
+"word-order-1":"ປະໂຫຍກພາສາອັງກິດສ່ວນຫຼາຍ ໃຊ້ລຳດັບດຽວກັນ. ທຳອິດແມ່ນ ໃຜ. ຕໍ່ມາແມ່ນ ການກະທຳ. ແລ້ວຈຶ່ງເປັນ ຫຍັງ ຫຼື ບ່ອນໃດ.",
+"word-order-2":"ປະທານ (subject) ແມ່ນຄົນ ຫຼື ສິ່ງທີ່ເຮັດການກະທຳ. ຄຳກິລິຍາ (verb) ແມ່ນການກະທຳ. ກຳມະ (object) ແມ່ນສິ່ງທີ່ຖືກກະທຳ.",
+"word-order-3":"ໃຫ້ເອົາຄຳບອກເວລາໄວ້ທ້າຍປະໂຫຍກ. ຖ້າມີທັງສະຖານທີ່ ແລະ ເວລາ, ໃຫ້ເອົາສະຖານທີ່ກ່ອນ ແລ້ວຈຶ່ງເປັນເວລາ.",
+"word-order-4":"ພາສາອັງກິດຕ້ອງມີປະທານສະເໝີ. ເວົ້າວ່າ “It is hot” ບໍ່ແມ່ນ “Is hot”. ເວົ້າວ່າ “I am tired” ບໍ່ແມ່ນ “Tired”.",
+"word-order-story-1":"ນ້ອຍຢາກໄດ້ກາເຟໜຶ່ງຈອກ.",
+"word-order-story-2":"ລາວຊື້ກາເຟ flat white ຕອນ 9 ໂມງ.",
+"word-order-story-3":"ລາວຂີ່ລົດເມໄປທະເລ.",
+"word-order-story-4":"ນ້ອຍມັກທະເລ. ອາກາດຮ້ອນ!",
+
+"pronouns-1":"ຄຳແທນນາມ (pronoun) ແມ່ນຄຳສັ້ນໆ ທີ່ເຮົາໃຊ້ແທນຊື່. ໃຊ້ເມື່ອຜູ້ຟັງຮູ້ແລ້ວວ່າເຮົາເວົ້າເຖິງໃຜ.",
+"pronouns-2":"ໃຊ້ຖັນທີໜຶ່ງໄວ້ກ່ອນຄຳກິລິຍາ. ໃຊ້ຖັນທີສອງໄວ້ຫຼັງຄຳກິລິຍາ. ໃຊ້ຖັນທີສາມໄວ້ໜ້າສິ່ງຂອງ ເພື່ອບອກວ່າເປັນຂອງໃຜ.",
+"pronouns-3":"He ໃຊ້ກັບຜູ້ຊາຍ ຫຼື ເດັກຊາຍ. She ໃຊ້ກັບຜູ້ຍິງ ຫຼື ເດັກຍິງ. It ໃຊ້ກັບສິ່ງຂອງ ຫຼື ສັດ. They ໃຊ້ກັບຄົນ ຫຼື ສິ່ງຂອງ ຕັ້ງແຕ່ສອງຂຶ້ນໄປ.",
+"pronouns-story-1":"ນີ້ແມ່ນນ້ອຍ. ລາວ (ຜູ້ຍິງ) ມາຈາກລາວ. ກະເປົາຂອງລາວເປັນສີເຫຼືອງ.",
+"pronouns-story-2":"ນີ້ແມ່ນແຊມ. ລາວ (ຜູ້ຊາຍ) ເປັນໝູ່ຂອງນ້ອຍ. ໂທລະສັບຂອງລາວແມ່ນໃໝ່.",
+"pronouns-story-3":"ນ້ອຍມີກ່ອງໃຫຍ່ໜຶ່ງກ່ອງ. ລາວຖາມແຊມວ່າ: “ຊ່ວຍຂ້ອຍແດ່ໄດ້ບໍ່?” ແຊມຊ່ວຍລາວ.",
+"pronouns-story-4":"ພວກເຂົາຍ້າຍກ່ອງ. ມັນໜັກ. “ພວກເຮົາເຮັດໄດ້ແລ້ວ!”",
+
+"plurals-1":"ຄຳນາມ (noun) ແມ່ນຄົນ, ສະຖານທີ່ ຫຼື ສິ່ງຂອງ: ແມ່, Coles, ໂທລະສັບ, ເຂົ້າຈີ່.",
+"plurals-2":"ສິ່ງດຽວ ເອີ້ນວ່າ ເອກະພົດ (singular). ສອງສິ່ງຂຶ້ນໄປ ເອີ້ນວ່າ ພະຫູພົດ (plural). ຄຳສ່ວນຫຼາຍ ໃຫ້ເຕີມ -s ເພື່ອເປັນພະຫູພົດ.",
+"plurals-3":"ບາງສິ່ງເຮົານັບເປັນອັນໆບໍ່ໄດ້. ມັນບໍ່ມີພະຫູພົດ ແລະ ບໍ່ໃຊ້ “a”: ນ້ຳ, ເຂົ້າ, ນົມ, ເງິນ, ເຂົ້າຈີ່, ເວລາ, ຂໍ້ມູນ. ໃຫ້ໃຊ້ some ຫຼື a lot of ກັບພວກມັນ.",
+"plurals-4":"ໃຊ້ many ກັບສິ່ງທີ່ນັບໄດ້: many people (ຄົນຫຼາຍ). ໃຊ້ much ກັບສິ່ງທີ່ນັບບໍ່ໄດ້: How much money? (ເງິນເທົ່າໃດ?)",
+"plurals-story-1":"ນ້ອຍຕ້ອງການໝາກແອັບເປິ້ນສອງໜ່ວຍ, ນົມ ແລະ ເຂົ້າ.",
+"plurals-story-2":"ຢູ່ຮ້ານມີຄົນຫຼາຍ ແລະ ມີກ່ອງຫຼາຍ.",
+"plurals-story-3":"ລາວຊື້ເຂົ້າສອງຖົງ ແລະ ໝາກແອັບເປິ້ນສາມໜ່ວຍ.",
+"plurals-story-4":"“ທັງໝົດເທົ່າໃດ?” “12 ໂດລາ.” ບໍ່ຫຼາຍປານໃດ!",
+
+"articles-1":"ໃຊ້ a ຫຼື an ສຳລັບສິ່ງດຽວ ເມື່ອຜູ້ຟັງຍັງບໍ່ຮູ້ຈັກມັນ ຫຼື ເມື່ອເປັນອັນໃດກໍໄດ້.",
+"articles-2":"ໃຊ້ an ກ່ອນສຽງສະຫຼະ (a, e, i, o, u). ໃຊ້ a ກ່ອນສຽງອື່ນໆທັງໝົດ.",
+"articles-3":"ໃຊ້ the ເມື່ອທັງເຈົ້າ ແລະ ຜູ້ຟັງ ຮູ້ວ່າແມ່ນອັນໃດ. ແລະ ໃຊ້ the ເມື່ອມີພຽງອັນດຽວ.",
+"articles-4":"ບໍ່ຕ້ອງໃຊ້ຄຳໃດ ເມື່ອເວົ້າເຖິງສິ່ງຂອງໂດຍທົ່ວໄປ ແລະ ກັບຊື່ຄົນ, ເມືອງ, ປະເທດ ແລະ ຮ້ານສ່ວນຫຼາຍ.",
+"articles-5":"ບາງບ່ອນທີ່ໄປປະຈຳ ໃຊ້ the: the doctor, the bank, the beach, the shops. ແຕ່ພວກນີ້ບໍ່ໃຊ້ຄຳໃດ: go to work, go to school, go home, go to bed.",
+"articles-story-1":"ນ້ອຍໄປທະເລ. ລາວເຫັນໝາໂຕໜຶ່ງ.",
+"articles-story-2":"ໝາໂຕນັ້ນມີໝາກບານໜ່ວຍໜຶ່ງ. ມັນເປັນໝາກບານເກົ່າ.",
+"articles-story-3":"ໝາໂຕນັ້ນເອົາໝາກບານໃຫ້ນ້ອຍ.",
+"articles-story-4":"ຕອນແລງ ນ້ອຍກັບເຮືອນ. ມື້ນີ້ເປັນມື້ທີ່ດີຫຼາຍ.",
+
+"adjectives-1":"ຄຳຄຸນນາມ (adjective) ບອກລັກສະນະຂອງຄຳນາມ: ໃຫຍ່, ນ້ອຍ, ຮ້ອນ, ໜາວ, ຖືກ, ດີໃຈ, ເມື່ອຍ.",
+"adjectives-2":"ໃຫ້ເອົາຄຳຄຸນນາມໄວ້ກ່ອນຄຳນາມ. ຫຼື ເອົາໄວ້ຫຼັງ am, is ຫຼື are.",
+"adjectives-3":"ຄຳຄຸນນາມບໍ່ປ່ຽນຮູບຈັກເທື່ອ. ບໍ່ຕ້ອງເຕີມ -s ເມື່ອເປັນພະຫູພົດ.",
+"adjectives-4":"Very ເຮັດໃຫ້ຄວາມໝາຍແຮງຂຶ້ນ: very hot (ຮ້ອນຫຼາຍ). Too ໝາຍເຖິງຫຼາຍເກີນໄປ ຈົນບໍ່ດີ: It is too hot to walk (ຮ້ອນເກີນໄປ ຍ່າງບໍ່ໄຫວ).",
+"adjectives-story-1":"ໂທລະສັບຂອງນ້ອຍເກົ່າ ແລະ ຊ້າ. ລາວຢາກໄດ້ໂທລະສັບໃໝ່.",
+"adjectives-story-2":"ໂທລະສັບເຄື່ອງນີ້ໃຫຍ່ ແລະ ໄວ ແຕ່ມັນແພງເກີນໄປ.",
+"adjectives-story-3":"ໂທລະສັບເຄື່ອງນັ້ນນ້ອຍ ແລະ ລາຄາຖືກ. ມັນດີຫຼາຍ.",
+"adjectives-story-4":"ນ້ອຍດີໃຈ. ໂທລະສັບໃໝ່ຂອງລາວດີແທ້.",
+
+"be-1":"Be ແມ່ນຄຳກິລິຍາທີ່ໃຊ້ຫຼາຍທີ່ສຸດ. ໃຊ້ເພື່ອບອກວ່າເຈົ້າແມ່ນໃຜ, ຮູ້ສຶກແນວໃດ, ຢູ່ໃສ ແລະ ສິ່ງໃດສິ່ງໜຶ່ງເປັນແນວໃດ.",
+"be-2":"ເວລາເວົ້າ ເຮົາມັກຮວມຄຳເຂົ້າກັນ: I'm, you're, he's, she's, it's, we're, they're.",
+"be-3":"ຢ່າເອົາ am, is ຫຼື are ໄວ້ກ່ອນຄຳກິລິຍາການກະທຳອື່ນ. ເວົ້າວ່າ “I live in Australia” ບໍ່ແມ່ນ “I am live in Australia”.",
+"be-story-1":"ນ້ອຍຢູ່ບ່ອນເຮັດວຽກ. ມື້ນີ້ເປັນມື້ທຳອິດຂອງລາວ. ລາວປະໝ່າ.",
+"be-story-2":"“ຂ້ອຍຊື່ລີຊາ. ຂ້ອຍເປັນເຈົ້ານາຍ.” ລີຊາເປັນມິດ.",
+"be-story-3":"ລູກຄ້າໃຈດີ. ນ້ອຍຫຍຸ້ງຫຼາຍ.",
+"be-story-4":"ຢູ່ເຮືອນ ນ້ອຍເມື່ອຍ. ມື້ວານນີ້ລາວປະໝ່າ. ມື້ນີ້ລາວດີໃຈ.",
+
+"have-1":"ໃຊ້ have ເພື່ອເວົ້າເຖິງສິ່ງທີ່ເຈົ້າມີ, ຄອບຄົວຂອງເຈົ້າ ແລະ ບາງສິ່ງປະຈຳວັນ ເຊັ່ນ ອາຫານເຊົ້າ ຫຼື ອາບນ້ຳ.",
+"have-2":"Have to + ການກະທຳ ໝາຍເຖິງ ເຈົ້າຕ້ອງເຮັດມັນ.",
+"have-3":"ຄົນອົດສະຕາລີມັກເວົ້າ have got. ມັນມີຄວາມໝາຍຄືກັບ have: I've got a cold (ຂ້ອຍເປັນຫວັດ). She's got a new job (ລາວໄດ້ວຽກໃໝ່).",
+"have-4":"ເພື່ອບອກວ່າມີບາງສິ່ງຢູ່ໃນບ່ອນໃດໜຶ່ງ, ໃຊ້ there is ສຳລັບສິ່ງດຽວ ແລະ there are ສຳລັບສອງສິ່ງຂຶ້ນໄປ. ຢ່າໃຊ້ have ໃນກໍລະນີນີ້.",
+"have-story-1":"ນ້ອຍມີນ້ອງຊາຍຊື່ຄຳ. ພວກເຂົາມີແມວໜຶ່ງໂຕ.",
+"have-story-2":"ຄຳເຈັບຫົວ. ລາວຕ້ອງໄປຫາທ່ານໝໍ.",
+"have-story-3":"ມີທ່ານໝໍຢູ່ໃກ້ເຮືອນ. ຢູ່ຫັ້ນມີຄົນຫຼາຍ.",
+"have-story-4":"ທ່ານໝໍມີຢາໃຫ້ຄຳ. ດຽວນີ້ລາວຍິ້ມກວ້າງ.",
+
+"do-1":"Do ສາມາດເປັນການກະທຳທຳມະດາ: I do my homework (ຂ້ອຍເຮັດການບ້ານ). I do the dishes (ຂ້ອຍລ້າງຖ້ວຍ).",
+"do-2":"Do ຍັງເປັນຄຳຊ່ວຍ. ໃຊ້ເພື່ອສ້າງຄຳຖາມ ແລະ ປະໂຫຍກປະຕິເສດ ກັບຄຳກິລິຍາສ່ວນຫຼາຍ.",
+"do-3":"ຫຼັງ do, does ຫຼື did, ຄຳກິລິຍາຫຼັກກັບຄືນເປັນຮູບທຳມະດາ. ບໍ່ເຕີມ -s. ບໍ່ເຕີມ -ed.",
+"do-story-1":"“ເຈົ້າມັກກາເຟບໍ່?” “ມັກ.”",
+"do-story-2":"ແຊມມັກກາເຟບໍ່? ບໍ່ມັກ. ລາວມັກຊາ.",
+"do-story-3":"“ເຈົ້ານອນຫຼັບດີບໍ່?” “ບໍ່ຫຼັບດີ.”",
+"do-story-4":"“ເຈົ້າຢາກໄດ້ຊາບໍ່?” “ຢາກໄດ້ ຂອບໃຈ!” ດຽວນີ້ແຊມບໍ່ຮູ້ສຶກເມື່ອຍແລ້ວ.",
+
+"time-map-1":"ພາສາອັງກິດປ່ຽນຄຳກິລິຍາ ເພື່ອບອກວ່າເຫດການເກີດຂຶ້ນເມື່ອໃດ. ຮຽນສີ່ຮູບແບບນີ້ກ່ອນ.",
+"time-map-2":"ຟັງຄຳບອກເວລາ. ມັນບອກເຈົ້າວ່າຕ້ອງໃຊ້ຮູບແບບໃດ.",
+"time-map-story-1":"ມື້ວານນີ້ ນ້ອຍໄດ້ເຮັດວຽກຢູ່ຮ້ານກາເຟ.",
+"time-map-story-2":"ດຽວນີ້ ລາວກຳລັງແຕ່ງອາຫານແລງ.",
+"time-map-story-3":"ມື້ອື່ນ ລາວຈະໄປທະເລ.",
+"time-map-story-4":"ທຸກມື້ ລາວດື່ມກາເຟຕອນ 7 ໂມງ.",
+
+"present-simple-1":"ໃຊ້ present simple ສຳລັບສິ່ງທີ່ເຈົ້າເຮັດຊ້ຳໆ ແລະ ສິ່ງທີ່ເປັນຄວາມຈິງສະເໝີ.",
+"present-simple-2":"ກັບ he, she, it ຫຼື ຄົນດຽວ (ແມ່ຂອງຂ້ອຍ, ຮ້ານ), ໃຫ້ເຕີມ -s ໃສ່ຄຳກິລິຍາ.",
+"present-simple-3":"ຄຳເຊັ່ນ always, usually, often, sometimes ແລະ never ໃຫ້ໄວ້ກ່ອນການກະທຳ. ແຕ່ໃຫ້ໄວ້ຫຼັງ am, is ແລະ are.",
+"present-simple-story-1":"ນ້ອຍຕື່ນນອນຕອນ 6:30. ລາວດື່ມກາເຟໜຶ່ງຈອກ.",
+"present-simple-story-2":"ລາວຂຶ້ນລົດເມຕອນ 7:15. ລາວມັກອ່ານປຶ້ມຢູ່ເທິງລົດເມ.",
+"present-simple-story-3":"ລາວເຮັດວຽກຢູ່ຮ້ານກາເຟ. ລາວເຮັດກາເຟ ແຕ່ລາວບໍ່ເຄີຍດື່ມມັນຕອນເຮັດວຽກ!",
+"present-simple-story-4":"ຕອນກາງຄືນ ລາວເບິ່ງໂທລະທັດ. ລາວເຂົ້ານອນຕອນ 10 ໂມງ.",
+
+"present-continuous-1":"ໃຊ້ am, is, are + ຄຳກິລິຍາ-ing ສຳລັບການກະທຳທີ່ກຳລັງເກີດຂຶ້ນດຽວນີ້.",
+"present-continuous-2":"ບາງຄຳກິລິຍາກ່ຽວກັບຄວາມຄິດ ຫຼື ຄວາມຮູ້ສຶກ ບໍ່ແມ່ນການກະທຳ. ເຮົາບໍ່ໃຊ້ -ing ກັບພວກມັນ: like, love, want, need, know, understand. ເວົ້າວ່າ “I want a coffee” ບໍ່ແມ່ນ “I am wanting a coffee”.",
+"present-continuous-story-1":"ນ້ອຍກຳລັງລົມໂທລະສັບກັບແຊມ.",
+"present-continuous-story-2":"ແຊມກຳລັງແຕ່ງອາຫານແລງ.",
+"present-continuous-story-3":"ຄຳກຳລັງເບິ່ງໂທລະທັດ. ແມວກຳລັງນອນ.",
+"present-continuous-story-4":"ຂ້າງນອກ ຝົນກຳລັງຕົກ. ຄືນນີ້ນ້ອຍຈະບໍ່ອອກໄປໃສ!",
+
+"past-simple-1":"ໃຊ້ past simple ສຳລັບການກະທຳທີ່ເກີດຂຶ້ນ ແລະ ຈົບໄປແລ້ວ ກ່ອນດຽວນີ້.",
+"past-simple-2":"ຄຳກິລິຍາສ່ວນຫຼາຍ ໃຫ້ເຕີມ -ed. ຮູບແບບແມ່ນຄືກັນສຳລັບທຸກຄົນ: I, you, he, she, we, they.",
+"past-simple-3":"ຄຳກິລິຍາທີ່ໃຊ້ເລື້ອຍຫຼາຍຄຳ ເປັນແບບບໍ່ປົກກະຕິ (irregular). ພວກມັນມີຮູບອະດີດພິເສດ. ເຈົ້າຕ້ອງທ່ອງຈຳພວກມັນ.",
+"past-simple-4":"ສຳລັບຄຳຖາມ ແລະ ປະໂຫຍກປະຕິເສດ, ໃຊ້ did ຫຼື didn't + ຄຳກິລິຍາຮູບທຳມະດາ.",
+"past-simple-story-1":"ວັນອາທິດແລ້ວນີ້ ນ້ອຍໄປທະເລກັບລີຊາ.",
+"past-simple-story-2":"ພວກເຂົາກິນປາຈືນກັບມັນຝຣັ່ງຈືນ. ພວກເຂົາດື່ມນ້ຳເຢັນ.",
+"past-simple-story-3":"ແລ້ວຝົນກໍເລີ່ມຕົກ. ພວກເຂົາບໍ່ມີຄັນຮົ່ມ!",
+"past-simple-story-4":"ພວກເຂົາປຽກ ແຕ່ພວກເຂົາຫົວ. ມັນເປັນມື້ທີ່ມ່ວນ.",
+
+"future-1":"ໃຊ້ will + ຄຳກິລິຍາ ສຳລັບການຕັດສິນໃຈທີ່ເຮັດໃນຕອນນັ້ນ, ຄຳສັນຍາ ຫຼື ການຄາດເດົາກ່ຽວກັບອະນາຄົດ.",
+"future-2":"ໃຊ້ am / is / are + going to + ຄຳກິລິຍາ ສຳລັບແຜນທີ່ເຈົ້າວາງໄວ້ກ່ອນແລ້ວ.",
+"future-3":"ໃນຫຼາຍປະໂຫຍກ ໃຊ້ໄດ້ທັງສອງແບບ. ຖ້າບໍ່ແນ່ໃຈ, ໃຊ້ going to ສຳລັບແຜນ ແລະ ໃຊ້ will ສຳລັບທຸກຢ່າງອື່ນ.",
+"future-4":"“I want to go to Coles tomorrow” ເວົ້າເຖິງອະນາຄົດ ແຕ່ want ເປັນຄຳກິລິຍາປັດຈຸບັນ. ໃຫ້ເອົາຄຳກິລິຍາອີກຄຳໜຶ່ງໄວ້ຫຼັງ want to, need to ຫຼື have to.",
+"future-story-1":"ວັນເສົາໜ້າ ນ້ອຍຈະໄປຢາມແມ່ຂອງລາວ.",
+"future-story-2":"“ລູກຈະມາກິນເຂົ້າທ່ຽງບໍ່?” “ມາ!”",
+"future-story-3":"ເບິ່ງເມກແມ້! ຝົນກຳລັງຈະຕົກ.",
+"future-story-4":"ນ້ອຍຢາກຊື້ດອກໄມ້. ລາວຈະຊື້ມື້ອື່ນ.",
+
+"negatives-1":"ໃຫ້ເອົາ not ໄວ້ຫຼັງ am, is, are, was, were, will ແລະ can. ສຳລັບຄຳກິລິຍາອື່ນ, ໃຫ້ເອົາ don't, doesn't ຫຼື didn't ໄວ້ກ່ອນຄຳກິລິຍາ.",
+"negatives-2":"ໃຊ້ຄຳປະຕິເສດພຽງຄຳດຽວ. ເວົ້າວ່າ “I don't have any money” ບໍ່ແມ່ນ “I don't have no money”.",
+"negatives-story-1":"ນ້ອຍນອນບໍ່ຫຼັບດີ. ລາວບໍ່ມີຄວາມສຸກ.",
+"negatives-story-2":"ບໍ່ມີນົມເລີຍ. ລາວກິນກາເຟບໍ່ໄດ້.",
+"negatives-story-3":"ລົດເມບໍ່ໄດ້ລໍຖ້າລາວ. ນ້ອຍບໍ່ມັກວັນຈັນ!",
+"negatives-story-4":"ແຊມເອົາກາເຟໃຫ້ລາວ. ດຽວນີ້ລາວບໍ່ເສົ້າແລ້ວ.",
+
+"yes-no-1":"ເພື່ອສ້າງຄຳຖາມ ໃຫ້ຍ້າຍຄຳຊ່ວຍໄປໄວ້ທາງໜ້າ: am, is, are, do, does, did, will ຫຼື can.",
+"yes-no-2":"ສຽງຂອງເຈົ້າຂຶ້ນສູງໃນທ້າຍຄຳຖາມ yes / no.",
+"yes-no-3":"ຄຳຕອບສັ້ນ ເຊັ່ນ “Yes, I do” ຟັງເປັນທຳມະຊາດ ແລະ ສຸພາບກວ່າ ເວົ້າແຕ່ “Yes”.",
+"yes-no-story-1":"“ມີໄຂ່ບໍ່?” “ມີ.”",
+"yes-no-story-2":"“ມັນສົດບໍ່?” “ສົດ.”",
+"yes-no-story-3":"“ຕ້ອງການຖົງບໍ່?” “ບໍ່ຕ້ອງການ. ຂ້ອຍມີແລ້ວ.”",
+"yes-no-story-4":"“ຈ່າຍດ້ວຍບັດໄດ້ບໍ່?” “ໄດ້.”",
+
+"wh-questions-1":"ໃຊ້ລຳດັບດຽວກັບຄຳຖາມ yes / no ແຕ່ເອົາຄຳຖາມ (what, where...) ໄວ້ທຳອິດ.",
+"wh-questions-story-1":"“ທະນາຄານຢູ່ໃສ?” “ຢູ່ຂ້າງຮ້ານ.”",
+"wh-questions-story-2":"“ຂ້ອຍຈະໄປທາງໃດ?” “ຂີ່ລົດເມເບີ 5.”",
+"wh-questions-story-3":"“ລົດເມມາຈັກໂມງ?” “2:15.”",
+"wh-questions-story-4":"“ທະນາຄານປິດຈັກໂມງ?” “4 ໂມງແລງ.” ນ້ອຍມາທັນເວລາພໍດີ!",
+
+"prep-place-1":"ຄຳນ້ອຍໆເຫຼົ່ານີ້ບອກເຮົາວ່າ ບາງສິ່ງຢູ່ໃສ.",
+"prep-place-2":"ເວົ້າວ່າ in a car ຫຼື in a taxi, ແຕ່ on a bus, on a train ຫຼື on a plane.",
+"prep-place-story-1":"ນ້ອຍຊອກກະແຈບໍ່ເຫັນ. ມັນຢູ່ໃນກະເປົາບໍ່? ບໍ່ຢູ່.",
+"prep-place-story-2":"ມັນຢູ່ເທິງໂຕະບໍ່? ບໍ່ຢູ່.",
+"prep-place-story-3":"ມັນຢູ່ກ້ອງຕຽງບໍ່? ບໍ່ຢູ່!",
+"prep-place-story-4":"ມັນຢູ່ຂ້າງແມວ ທາງໜ້າປະຕູ!",
+
+"prep-time-1":"ສາມຄຳນີ້ຍັງບອກເຮົາວ່າ ເມື່ອໃດ. ຄິດຈາກໃຫຍ່ຫານ້ອຍ: in ສຳລັບເວລາຍາວ, on ສຳລັບວັນ, at ສຳລັບເວລາທີ່ແນ່ນອນ.",
+"prep-time-2":"ບໍ່ຕ້ອງໃຊ້ຄຳນ້ອຍໆພວກນີ້ກ່ອນ today, tomorrow, yesterday ແລະ ກ່ອນ this, next, last ແລະ every.",
+"prep-time-3":"ຄົນອົດສະຕາລີເວົ້າວ່າ on the weekend. ເຈົ້າອາດໄດ້ຍິນຄົນອັງກິດເວົ້າ “at the weekend”. ຖືກທັງສອງແບບ.",
+"prep-time-story-1":"ໃນເດືອນມິຖຸນາ ນ້ອຍເລີ່ມວຽກໃໝ່.",
+"prep-time-story-2":"ລາວເຮັດວຽກວັນຈັນ, ວັນພຸດ ແລະ ວັນສຸກ.",
+"prep-time-story-3":"ລາວເລີ່ມວຽກຕອນ 9 ໂມງເຊົ້າ.",
+"prep-time-story-4":"ລາວວ່າງໃນທ້າຍອາທິດ. ລາວບໍ່ເຮັດວຽກຕອນກາງຄືນ.",
+
+"and-but-or-so-1":"ຄຳເຊື່ອມ ເຊື່ອມສອງຄວາມຄິດເຂົ້າກັນ. ມັນຊ່ວຍໃຫ້ເຈົ້າແຕ່ງປະໂຫຍກທີ່ຍາວຂຶ້ນ.",
+"and-but-or-so-2":"ໃສ່ຈຸດ (,) ກ່ອນ but ແລະ so ເມື່ອມັນເຊື່ອມສອງປະໂຫຍກເຕັມ.",
+"and-but-or-so-story-1":"ນ້ອຍຫິວເຂົ້າ ລາວຈຶ່ງແຕ່ງອາຫານແລງ.",
+"and-but-or-so-story-2":"“ເຂົ້າ ຫຼື ເສັ້ນໝີ່?” “ເຂົ້າ ຂອບໃຈ!”",
+"and-but-or-so-story-3":"ລາວເຮັດເຂົ້າ ແລະ ໄກ່.",
+"and-but-or-so-story-4":"ແຊມມັກໄກ່ ແຕ່ມັນເຜັດຫຼາຍ!",
+
+"because-1":"Because ບອກເຫດຜົນ. ມັນຕອບຄຳຖາມ Why? (ເປັນຫຍັງ?)",
+"because-2":"So ແລະ because ເປັນຄູ່ກັນ. Because ບອກເຫດຜົນ. So ບອກຜົນທີ່ຕາມມາ. ເຈົ້າສາມາດເວົ້າຄວາມຄິດດຽວກັນໄດ້ທັງສອງແບບ.",
+"because-3":"ຫຼັງ because ໃຫ້ໃຊ້ປະໂຫຍກເຕັມ ທີ່ມີປະທານ ແລະ ຄຳກິລິຍາ: because it rained, ບໍ່ແມ່ນ because rain.",
+"because-story-1":"“ເປັນຫຍັງເຈົ້າມາຊ້າ?” “ເພາະວ່າລົດເມມາຊ້າ.”",
+"because-story-2":"ນ້ອຍດີໃຈ ເພາະວ່າມື້ນີ້ວັນສຸກ.",
+"because-story-3":"ຄຳຢູ່ເຮືອນ ເພາະວ່າລາວບໍ່ສະບາຍ.",
+"because-story-4":"ຝົນຕົກ ພວກເຂົາຈຶ່ງຢູ່ໃນເຮືອນ. ພວກເຂົາຢູ່ໃນເຮືອນ ເພາະວ່າຝົນຕົກ.",
+
+"although-but-1":"Although ແລະ but ທັງສອງສະແດງວ່າ ຄວາມຄິດທີສອງເປັນເລື່ອງແປກໃຈ ຫຼື ແຕກຕ່າງຈາກທີ່ເຮົາຄາດໄວ້.",
+"although-but-2":"ຄວາມໝາຍຄືກັນ. ແຕ່ຕຳແໜ່ງໃນປະໂຫຍກຕ່າງກັນ. But ຢູ່ກາງ ລະຫວ່າງສອງຄວາມຄິດ. Although ຢູ່ທາງໜ້າ ຂອງຄວາມຄິດທີ່ເຮັດໃຫ້ແປກໃຈ.",
+"although-but-3":"ຢ່າໃຊ້ although ແລະ but ພ້ອມກັນໃນປະໂຫຍກດຽວ. ເລືອກພຽງອັນດຽວ.",
+"although-but-4":"But ໃຊ້ຫຼາຍກວ່າເວລາເວົ້າ. Although ຟັງເປັນທາງການໜ້ອຍໜຶ່ງ ແລະ ເໝາະກັບການຂຽນ. Even though ມີຄວາມໝາຍຄືກັບ although ແຕ່ແຮງກວ່າ.",
+"although-but-story-1":"ມີເມກຫຼາຍ ແຕ່ນ້ອຍ ແລະ ລີຊາກໍໄປທະເລ.",
+"although-but-story-2":"ເຖິງແມ່ນວ່ານ້ຳຈະເຢັນ ພວກເຂົາກໍລອຍນ້ຳ.",
+"although-but-story-3":"ຝົນເລີ່ມຕົກ ແຕ່ພວກເຂົາກໍຍັງຢູ່.",
+"although-but-story-4":"ເຖິງແມ່ນວ່າອາກາດບໍ່ດີ ມັນກໍເປັນມື້ທີ່ດີຫຼາຍ.",
+
+"builder-1":"ເລືອກຄົນ, ການກະທຳ ແລະ ເວລາ. ເຄື່ອງມືນີ້ຈະແຕ່ງປະໂຫຍກໃຫ້ເຈົ້າ ແລະ ບອກກົດໃຫ້ເຈົ້າຮູ້.",
+"builder-2":"ອ່ານແຕ່ລະປະໂຫຍກອອກສຽງດັງໆ. ແລ້ວປ່ຽນໜຶ່ງຢ່າງ ແລະ ອ່ານປະໂຫຍກໃໝ່.",
+"builder-story-1":"ນ້ອຍໄປ Coles ທຸກມື້.",
+"builder-story-2":"ນ້ອຍກຳລັງໄປ Coles ດຽວນີ້.",
+"builder-story-3":"ນ້ອຍໄປ Coles ມື້ວານນີ້.",
+"builder-story-4":"ນ້ອຍຈະໄປ Coles ມື້ອື່ນ.",
+
+"patterns-1":"ຮຽນຮູບແບບປະໂຫຍກເຫຼົ່ານີ້. ໃສ່ຄຳຂອງເຈົ້າເອງໃນບ່ອນຫວ່າງ. ແຕ່ລະອັນໃຊ້ໄດ້ຫຼາຍບ່ອນ.",
+"patterns-story-1":"“ຂ້ອຍກຳລັງຊອກຫາເກີບ.”",
+"patterns-story-2":"“ມີຄູ່ນີ້ຂະໜາດນ້ອຍບໍ່?” “ມີ.”",
+"patterns-story-3":"“ລາຄາເທົ່າໃດ?” “40 ໂດລາ.”",
+"patterns-story-4":"“ຂໍຖົງໜຶ່ງໜ່ວຍແດ່ໄດ້ບໍ່?” “ໄດ້!”",
+
+"everyday-1":"ບົດສົນທະນາສັ້ນໆເຫຼົ່ານີ້ ໃຊ້ໄວຍາກອນຈາກບົດຮຽນນີ້. ອ່ານສ່ວນຂອງເຈົ້າອອກສຽງດັງໆ.",
+"everyday-2":"“How are you going?” ໝາຍເຖິງ “How are you?” (ສະບາຍດີບໍ່?). ເຈົ້າຕອບໄດ້ວ່າ “Good, thanks” (ສະບາຍດີ ຂອບໃຈ).",
+"everyday-story-1":"“ສະບາຍດີບໍ່?” “ສະບາຍດີ ຂອບໃຈ!”",
+"everyday-story-2":"“ກິນຢູ່ນີ້ ຫຼື ເອົາກັບບ້ານ?” “ເອົາກັບບ້ານ ຂອບໃຈ.” (ta = ຂອບໃຈ)",
+"everyday-story-3":"ລີຊາໂທມາ. “ໄປທະເລຕອນບ່າຍນີ້ບໍ່?” “ໄດ້ເລີຍ ບໍ່ມີບັນຫາ!” (arvo = ຕອນບ່າຍ)",
+"everyday-story-4":"ຢູ່ທະເລມີຄົນຫຼາຍແທ້! (heaps = ຫຼາຍ)"
+};
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const getLao = b => b.lao || LAO[b.tid] || "";
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function fmt(s){
+  let h = esc(s);
+  h = h.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  h = h.replace(/\{([svotxq])\|([^}]+)\}/g,'<span class="r-$1">$2</span>');
+  return h;
+}
+const PAGES = [];
+SECTIONS.forEach(sec => sec.pages.forEach(p => { p.sec = sec; PAGES.push(p); }));
+/* add mini stories before "Check yourself" */
+PAGES.forEach(p => {
+  const st = STORIES[p.id]; if (!st || !p.blocks) return;
+  st.panels = st.panels.map(([s, cap, lao]) => ({s, cap, lao}));
+  const ci = p.blocks.findIndex(b => b.check), blk = {story:st};
+  if (ci < 0) p.blocks.push(blk); else p.blocks.splice(ci, 0, blk);
+});
+/* assign translation ids */
+const TR = [];
+PAGES.forEach(p => { let n = 0; (p.blocks||[]).forEach(b => {
+  if (b.exp || b.tip){ n++; b.tid = p.id + "-" + n; TR.push({b, p}); }
+  if (b.story) b.story.panels.forEach((pn, k) => { pn.tid = p.id + "-story-" + (k+1); TR.push({b:pn, p}); });
+}); });
+const enText = b => b.exp || b.tip || b.cap;
+
+/* storage (per viewer, optional) */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let done = store.get("efn-done", {});
+let edit = store.get("efn-edit", true);
+
+function trSpot(b){
+  const lao = getLao(b);
+  if (lao) return `<div class="tr has"><code>${b.tid}</code><span class="lao" lang="lo">${esc(lao)}</span></div>`;
+  return `<div class="tr"><code>${b.tid}</code><span>Lao translation: not added yet</span></div>`;
+}
+function exList(items){
+  return `<ul class="ex">${items.map(i => { const [a, n] = i.split(" // "); return `<li>${fmt(a)}${n ? `<small>${fmt(n)}</small>` : ""}</li>`; }).join("")}</ul>`;
+}
+function table(rows){
+  const [h, ...r] = rows;
+  return `<div class="tbl"><table><thead><tr>${h.map(c => `<th scope="col">${fmt(c)}</th>`).join("")}</tr></thead><tbody>${r.map(row => `<tr>${row.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const SVG = {
+  timeline: `<svg viewBox="0 0 640 120" role="img" aria-label="Timeline: past on the left, now in the middle, future on the right">
+    <line x1="30" y1="50" x2="600" y2="50" stroke="var(--muted)" stroke-width="2"/>
+    <path d="M600 43 L614 50 L600 57 Z" fill="var(--muted)"/>
+    <circle cx="120" cy="50" r="9" fill="var(--r-t)"/><circle cx="320" cy="50" r="12" fill="var(--r-v)"/><circle cx="520" cy="50" r="9" fill="var(--r-s)"/>
+    <text x="120" y="28" text-anchor="middle" font-weight="600">yesterday</text><text x="320" y="26" text-anchor="middle" font-weight="600">now</text><text x="520" y="28" text-anchor="middle" font-weight="600">tomorrow</text>
+    <text x="120" y="82" text-anchor="middle">I worked.</text><text x="320" y="82" text-anchor="middle">I am working.</text><text x="520" y="82" text-anchor="middle">I will work.</text>
+    <text x="320" y="106" text-anchor="middle" fill="var(--muted)" style="fill:var(--muted)">Every day: I work.</text></svg>`,
+  place: (() => {
+    const cell = (x, label, inner) => `<g transform="translate(${x},0)">${inner}<text x="60" y="122" text-anchor="middle" font-weight="600">${label}</text></g>`;
+    const box = (x=30,y=50) => `<rect x="${x}" y="${y}" width="60" height="44" rx="4" fill="var(--sunk)" stroke="var(--muted)" stroke-width="2"/>`;
+    const ball = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="11" fill="var(--r-v)"/>`;
+    return `<svg viewBox="0 0 640 135" role="img" aria-label="Pictures of in, on, under, next to and between">
+      ${cell(0,"in", box()+ball(60,74))}
+      ${cell(128,"on", box()+ball(60,38))}
+      ${cell(256,"under", box(30,30)+ball(60,98))}
+      ${cell(384,"next to", box(14,50)+ball(98,82))}
+      ${cell(512,"between", `<rect x="0" y="50" width="38" height="44" rx="4" fill="var(--sunk)" stroke="var(--muted)" stroke-width="2"/><rect x="82" y="50" width="38" height="44" rx="4" fill="var(--sunk)" stroke="var(--muted)" stroke-width="2"/>`+ball(60,82))}
+    </svg>`;
+  })()
+};
+
+function renderBlock(b){
+  if (b.exp) return `<div class="exp"><p>${fmt(b.exp)}</p>${trSpot(b)}</div>`;
+  if (b.tip) return `<div class="tip"><div class="tip-k">Tip</div><p>${fmt(b.tip)}</p>${trSpot(b)}</div>`;
+  if (b.h) return `<h2>${fmt(b.h)}</h2>`;
+  if (b.pat) return `<div class="pat"><div class="pat-k">Build your own</div><div class="pat-f">${fmt(b.pat)}</div>${exList(b.ex||[])}</div>`;
+  if (b.ex) return exList(b.ex);
+  if (b.table) return table(b.table);
+  if (b.bad) return `<div class="bad"><div class="bad-h">Wrong</div><div class="bad-h">Right</div>${b.bad.map(([w,r]) => `<div class="w"><span>${fmt(w)}</span></div><div class="r">${fmt(r)}</div>`).join("")}</div>`;
+  if (b.check) return `<h2>Check yourself</h2><div class="check">${b.check.map(([q,a]) => `<details><summary>${fmt(q)}</summary><div class="ans">${fmt(a)}</div></details>`).join("")}</div>`;
+  if (b.note) return `<div class="note"><div class="note-k">Draft note for checking</div><p>${fmt(b.note)}</p></div>`;
+  if (b.dlg) return `<div class="dlg">${b.dlg.map(([who, line]) => `<div class="${who==="You"?"me":""}"><b>${esc(who)}</b><span>${fmt(line)}</span></div>`).join("")}</div>`;
+  if (b.svg) return `<div class="fig">${SVG[b.svg]}</div>`;
+  if (b.builder) return builderHTML();
+  if (b.story) return `<h2 class="story-h">Mini story: ${esc(b.story.title)}<small>Look at the pictures. Read each part out loud.</small></h2><div class="story">${b.story.panels.map(pn => `<figure class="panel">${scene(pn.s)}<figcaption>${fmt(pn.cap)}${trSpot(pn)}</figcaption></figure>`).join("")}</div>`;
+  return "";
+}
+
+/* ---------- sentence builder ---------- */
+const SUBJ = [["I",1],["You",2],["He",3],["She",3],["We",2],["They",2],["My sister",3]];
+const VERBS = [
+  ["buy","buys","buying","bought","bread"],["go","goes","going","went","to Coles"],["eat","eats","eating","ate","rice"],
+  ["watch","watches","watching","watched","TV"],["call","calls","calling","called","Mum"],["cook","cooks","cooking","cooked","dinner"],
+  ["study","studies","studying","studied","English"],["take","takes","taking","took","the bus"]];
+const TIMES = [["every day","pres"],["now","cont"],["yesterday","past"],["tomorrow","will"],["next week (a plan)","going"]];
+let bForm = "pos";
+function builderHTML(){
+  const opt = (arr, f) => arr.map((a,i) => `<option value="${i}">${esc(f(a))}</option>`).join("");
+  return `<div class="bld">
+    <div class="bld-row">
+      <label for="bS">Who<select id="bS">${opt(SUBJ, a => a[0])}</select></label>
+      <label for="bV">Action<select id="bV">${opt(VERBS, a => a[0])}</select></label>
+      <label for="bO">What / where<select id="bO" disabled><option>auto</option></select></label>
+      <label for="bT">When<select id="bT">${opt(TIMES, a => a[0])}</select></label>
+    </div>
+    <div class="seg" role="group" aria-label="Sentence type">
+      <button type="button" data-f="pos" aria-pressed="true">Yes sentence</button>
+      <button type="button" data-f="neg" aria-pressed="false">No sentence</button>
+      <button type="button" data-f="q" aria-pressed="false">Question</button>
+    </div>
+    <div class="out" id="bOut" aria-live="polite"></div>
+    <p class="why" id="bWhy"></p>
+  </div>`;
+}
+function buildSentence(){
+  const [sw, p] = SUBJ[+$("#bS").value], v = VERBS[+$("#bV").value], [tw, tense] = TIMES[+$("#bT").value];
+  $("#bO").innerHTML = `<option>${esc(v[4])}</option>`;
+  const s3 = p === 3, be = p === 1 ? "am" : s3 ? "is" : "are";
+  const sLow = sw === "I" ? "I" : sw.charAt(0).toLowerCase() + sw.slice(1);
+  const time = tw.replace(" (a plan)", "");
+  let parts = [], why = "";
+  const S = (t) => ["s", t], V = (t) => ["v", t], X = (t) => ["x", t];
+  const q = bForm === "q", neg = bForm === "neg";
+  if (tense === "pres"){
+    why = "Every day = present simple. ";
+    if (q) parts = [X(s3?"Does":"Do"), S(sLow), V(v[0])], why += `Questions start with ${s3?"does":"do"}, then the simple verb.`;
+    else if (neg) parts = [S(sw), X(s3?"doesn't":"don't"), V(v[0])], why += `Use ${s3?"doesn't":"don't"} + the simple verb.`;
+    else parts = [S(sw), V(s3?v[1]:v[0])], why += s3 ? `${sw} is one person, so add -s: ${v[1]}.` : `With ${sw}, no -s.`;
+  } else if (tense === "cont"){
+    why = `Now = am / is / are + -ing. ${sw} goes with "${be}". `;
+    if (q) parts = [X(be.charAt(0).toUpperCase()+be.slice(1)), S(sLow), V(v[2])], why += `Move "${be}" to the front.`;
+    else if (neg) parts = [S(sw), X(be+" not"), V(v[2])], why += `Put "not" after "${be}".`;
+    else parts = [S(sw), X(be), V(v[2])];
+  } else if (tense === "past"){
+    why = "Yesterday = past simple. ";
+    if (q) parts = [X("Did"), S(sLow), V(v[0])], why += "Questions use did + the simple verb.";
+    else if (neg) parts = [S(sw), X("didn't"), V(v[0])], why += "Use didn't + the simple verb.";
+    else parts = [S(sw), V(v[3])], why += v[3].endsWith("ed") ? "Add -ed. It is the same for everyone." : `${v[0]} is irregular. The past is ${v[3]}.`;
+  } else if (tense === "will"){
+    why = "Tomorrow = will + simple verb. It is the same for everyone. ";
+    if (q) parts = [X("Will"), S(sLow), V(v[0])], why += "Move will to the front.";
+    else if (neg) parts = [S(sw), X("won't"), V(v[0])], why += "won't = will not.";
+    else parts = [S(sw), X("will"), V(v[0])];
+  } else {
+    why = `A plan = am / is / are + going to + simple verb. ${sw} goes with "${be}". `;
+    if (q) parts = [X(be.charAt(0).toUpperCase()+be.slice(1)), S(sLow), X("going to"), V(v[0])], why += `Move "${be}" to the front.`;
+    else if (neg) parts = [S(sw), X(be+" not going to"), V(v[0])];
+    else parts = [S(sw), X(be+" going to"), V(v[0])];
+  }
+  parts.push(["o", v[4]], ["t", time]);
+  const html = parts.map(([r,t]) => `<span class="r-${r}">${esc(t)}</span>`).join(" ") + (q ? "?" : ".");
+  $("#bOut").innerHTML = html;
+  $("#bWhy").textContent = why;
+}
+function wireBuilder(){
+  if (!$("#bS")) return;
+  ["#bS","#bV","#bT"].forEach(id => $(id).addEventListener("change", buildSentence));
+  document.querySelectorAll(".seg button").forEach(btn => btn.addEventListener("click", () => {
+    bForm = btn.dataset.f;
+    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+    buildSentence();
+  }));
+  $("#bS").value = "0"; $("#bV").value = "1"; $("#bT").value = "3";
+  buildSentence();
+}
+
+/* ---------- pages ---------- */
+function legend(){
+  const r = [["s","who (subject)"],["v","action (verb)"],["o","what / where (object, place)"],["t","when (time)"],["x","helper word"],["q","question word"]];
+  return `<div class="legend">${r.map(([k,l]) => `<span class="chip"><i style="background:var(--r-${k})"></i><span class="r-${k}">${l}</span></span>`).join("")}</div>`;
+}
+function homeHTML(){
+  const learnSecs = SECTIONS.filter(s => s.id !== "start" && !s.editor);
+  const homeBlocks = [
+    {exp:"These notes teach the building blocks of English, one small step at a time. When you know the blocks, you can make your own sentences."},
+    {exp:"Every page has a short explanation, examples, a pattern to build your own sentences, common mistakes, a mini story with pictures, and a quick check."},
+    {tip:"Read one page a day. Say every example out loud. Then change one word and make a new sentence."}
+  ];
+  homeBlocks.forEach((b,i) => b.tid = "home-" + (i+1));
+  return `<div class="crumb">Start here</div><h1>English Foundations</h1>
+  <p class="lede">Simple notes to build strong English, from your first sentence to joining ideas.</p>
+  <div class="blocks">
+    <h2>You already know this</h2>
+    <div class="known"><span class="r-s">I</span> <span class="r-v">want to go</span> <span class="r-o">to Coles</span> <span class="r-t">tomorrow</span>.</div>
+    <div class="exp"><p>This sentence has the four most important parts: <b>who</b>, <b>the action</b>, <b>where</b> and <b>when</b>. Every lesson here builds on this shape.</p></div>
+    ${homeBlocks.map(renderBlock).join("")}
+    <h2>Colours in these notes</h2>
+    <div class="exp"><p>Colours show the job of each word in a sentence.</p></div>
+    ${legend()}
+    <div class="note ed-only"><div class="note-k">For you, the translator</div><p>Editing view is on. Each dashed box is a spot for a Lao translation, with an ID like <code>word-order-2</code>. Turn off <b>Editing view</b> (top right) to see the page the way she will. The <a href="#translations">Translation list</a> has every explanation in one place, ready to copy.</p></div>
+    <h2>All lessons</h2>
+    <div class="home-grid">${learnSecs.map(s => `<div class="card"><h3>${esc(s.title)}</h3><ol>${s.pages.map(p => `<li><a href="#${p.id}">${esc(p.title)}</a></li>`).join("")}</ol></div>`).join("")}</div>
+  </div>`;
+}
+function mistakesHTML(){
+  const out = [];
+  PAGES.forEach(p => (p.blocks||[]).forEach(b => { if (b.bad) out.push(`<h2><a href="#${p.id}">${esc(p.title)}</a></h2>` + renderBlock({bad:b.bad})); }));
+  return out.join("");
+}
+function translationsHTML(){
+  const filled = TR.filter(t => getLao(t.b)).length;
+  return `<div class="exp"><p>This list shows every explanation, tip and mini story part that needs a Lao translation. Each one has an ID. The Lao lines are a first draft by Claude, so please check them. To fix one, send the ID and the correct Lao.</p></div>
+  <p><b>${filled}</b> of <b>${TR.length}</b> translated.</p>
+  <button class="tbtn" id="copyAll" type="button">Copy all as a list</button>
+  <textarea class="dump" id="dump" readonly hidden aria-label="All English text with IDs"></textarea>
+  ${table([["ID","English","Lao"], ...TR.map(({b}) => [b.tid, enText(b), getLao(b) || "—"])])}`;
+}
+function dumpText(){ return TR.map(({b}) => `${b.tid}\t${enText(b).replace(/\*\*/g,"").replace(/\{[a-z]\|([^}]+)\}/g,"$1")}\t${getLao(b)}`).join("\n"); }
+
+function renderNav(filter=""){
+  const f = filter.trim().toLowerCase();
+  let count = 0, total = 0;
+  const html = SECTIONS.map(sec => {
+    const ps = sec.pages.filter(p => !f || p.title.toLowerCase().includes(f) || (p.sum||"").toLowerCase().includes(f));
+    if (!ps.length) return "";
+    return `<div class="nav-sec${sec.editor?" ed ed-only":""}"><h3>${esc(sec.title)}</h3>${ps.map(p => {
+      const i = PAGES.indexOf(p);
+      return `<a href="#${p.id}" data-id="${p.id}"><span class="nav-num">${p.home||p.auto?"·":String(i).padStart(2,"0")}</span><span>${esc(p.title)}</span>${done[p.id]?'<span class="nav-done" aria-label="done">✓</span>':""}</a>`;
+    }).join("")}</div>`;
+  }).join("");
+  $("#nav").innerHTML = html || `<p class="prog">No lesson matches “${esc(filter)}”.</p>`;
+  const lessons = PAGES.filter(p => p.blocks);
+  total = lessons.length; count = lessons.filter(p => done[p.id]).length;
+  $("#prog").innerHTML = `${count} of ${total} lessons done<div class="prog-bar"><i style="width:${total?count/total*100:0}%"></i></div>`;
+  markActive();
+}
+function markActive(){
+  const id = current().id;
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.id === id));
+}
+function current(){
+  const h = location.hash.slice(1);
+  return PAGES.find(p => p.id === h) || PAGES[0];
+}
+function render(){
+  const p = current(), i = PAGES.indexOf(p);
+  let body;
+  if (p.home) body = homeHTML();
+  else {
+    const inner = p.auto === "mistakes" ? mistakesHTML() : p.auto === "translations" ? translationsHTML() : p.blocks.map(renderBlock).join("");
+    body = `<div class="crumb">${esc(p.sec.title)}</div><h1>${esc(p.title)}</h1><p class="lede">${esc(p.sum)}</p><div class="blocks">${inner}</div>`;
+    if (p.blocks) body += `<button class="done-btn" id="doneBtn" type="button" aria-pressed="${!!done[p.id]}">${done[p.id] ? "✓ Done" : "Mark as done"}</button>`;
+  }
+  const learn = PAGES.filter(x => edit || !x.sec.editor);
+  const li = learn.indexOf(p), prev = learn[li-1], next = learn[li+1];
+  body += `<nav class="pager" aria-label="Next and previous">${prev?`<a href="#${prev.id}"><small>Previous</small>${esc(prev.title)}</a>`:""}${next?`<a class="nx" href="#${next.id}"><small>Next</small>${esc(next.title)}</a>`:""}</nav>`;
+  $("#page").innerHTML = body;
+  document.title = (p.home ? "" : p.title + " · ") + "English Foundations Notes";
+  wireBuilder();
+  const db = $("#doneBtn");
+  if (db) db.addEventListener("click", () => { done[p.id] = !done[p.id]; store.set("efn-done", done); render(); renderNav($("#search").value); });
+  const cb = $("#copyAll");
+  if (cb) cb.addEventListener("click", () => {
+    const t = dumpText(), ta = $("#dump");
+    const fallback = () => { ta.hidden = false; ta.value = t; ta.focus(); ta.select(); cb.textContent = "Select all and copy the text below"; };
+    try { navigator.clipboard.writeText(t).then(() => { cb.textContent = "Copied"; }, fallback); } catch(e){ fallback(); }
+  });
+  markActive();
+  document.body.classList.remove("nav-open"); $("#menuBtn").setAttribute("aria-expanded","false");
+}
+function setEdit(v){
+  edit = v; store.set("efn-edit", v);
+  document.body.classList.toggle("edit", v);
+  $("#editSw").setAttribute("aria-checked", String(v));
+}
+$("#editSw").addEventListener("click", () => { setEdit(!edit); if (!edit && current().sec.editor) location.hash = "home"; render(); });
+$("#search").addEventListener("input", e => renderNav(e.target.value));
+$("#menuBtn").addEventListener("click", () => { const o = document.body.classList.toggle("nav-open"); $("#menuBtn").setAttribute("aria-expanded", String(o)); });
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+setEdit(edit); renderNav(); render();
+</script>
+
+</body>
+</html>
